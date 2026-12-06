@@ -1,0 +1,84 @@
+Waldorf PPG Wave 2.V Soundbanks
+-------------------------------
+
+The following list describes the PPG Wave 2.V soundbanks and introduces their
+programmers. Please note that not all soundbanks contain 128 sounds. You can use
+the unused program slots to create your own sounds.
+
+Historic Soundbanks
+-------------------
+The sounds in this sets don't have descriptive names because the PPG Wave 2.3
+didn't offer naming of sounds. The PPG Wave 2.3 furthermore only had 100 sounds
+per bank. Michael Johnson, who transcripted the sounds from his PPG Wave 2.3
+system parameter by parameter, added the Sounds 101 - 128 to each soundbank in
+the style of the respective set.
+
+- Andrew Thomas 1985.fxb
+Contains sounds from Andrew Thomas created in 1985. He was the PPG's US product
+specialist at that time.
+(c)1985-2000 Andrew Thomas, Michael Johnson and Waldorf Electronics
+
+- Factories 1984.fxb
+This was the preloaded factory set of the PPG Wave 2.3. It was created in 1984
+and included some sounds that showed the sample playback feature of the PPG Wave
+2.3.
+(c)1984-2000 Michael Johnson and Waldorf Electronics
+
+- Volker Barber 1984.fxb
+Volker Barber worked for PPG as a demonstrator. He also wrote one edition of the
+PPG Wave manual. This soundbank from 1984 was a nice complement to the factory
+soundbank.
+(c)1984-2000 Volker Barber, Michael Johnson and Waldorf Electronics
+
+New Soundbanks
+--------------
+- DKDent.fxb
+DKDent alias Dirk Krause, is a member of the German industrial music band
+Armageddon Dildos. He works as a freelance sound programmer and demonstrator for
+Waldorf.
+(c)2000 Dirk Krause and Waldorf Electronics
+
+- Michael Johnson.fxb
+Michael Johnson works as a musician in Los Angeles, California. The soundbank
+was originally created on one of his PPG Wave 2.3 and he copied the sounds to
+the PPG Wave 2.V one by one.
+(c)2000 Michael Johnson and Waldorf Electronics
+
+- Photic.fxb
+Photic alias Wolfgang Thums works as a musician in Bonn, Germany. He mainly
+composes ambient electronic music which you can easily hear when you listen to
+his sounds.
+(c)2000 Wolfgang Thums and Waldorf Electronics
+
+- Till Kopper.fxb
+Till Kopper was a long-time PPG user who digged deeply into the PPG Wave 2.2 he
+had. He is also a very active Waldorf user-forum member and owns a couple of
+Waldorf synths. His soundbank is a collection of old PPG Wave 2.3 sounds and new
+ones.
+(c)2000 Till Kopper and Waldorf Electronics
+
+- Volker Barber 2000.fxb
+Volker Barber works as a musician in Frankfurt, Germany. He successfully runs
+his own studio and music production company.
+(c)2000 Volker Barber and Waldorf Electronics
+
+- Misc.fxb
+Who is Misc? Doesn't he have any last name? Yes, he has, it is Misc L. Laneous.
+No, seriously: this bank contains a couple of sounds from various Waldorf and
+TSi employees. You can see who programmed a sound by the signature behind the
+sound names. These are:
+- jh - Joerg Huettner
+Joerg Huettner worked as a freelance sound programmer and demonstrator for
+Waldorf and is the Waldorf product specialist since August 1999.
+- S - Stenz
+Stenz alias Stefan Stenzel works as a developer at Waldorf. He is not the author
+of this text.
+- T - Tsching
+Tsching alias Holger Steinbrink works as a freelance demonstrator and product
+specialist for Waldorf.
+- WMF - Wolfram Franke
+Wolfram Franke works as a developer at Waldorf. He is the author of this text.
+(c)2000 Waldorf Electronics
+
+
+(c)2000 Waldorf Electronics. All rights of the owners reserved.

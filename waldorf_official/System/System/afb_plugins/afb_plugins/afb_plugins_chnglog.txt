@@ -1,0 +1,14 @@
+Plug-ins changelog
+------------------
+
+Messing plug-in 1.0
+=====================
+* release version
+
+PPG red Version 1.21:
+=====================* AFB filter drive added (additional knob in the PPG red GUI)* AFB 12dB filter type added (additional switch in the PPG red GUI)
+* some minor bugfixes
+
+ROT plug-in
+=====================
+* release version

@@ -1,0 +1,18 @@
+# macOS archive metadata
+__MACOSX/
+.DS_Store
+
+# Build intermediates
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.log
+build/
+build32/
+build64/
+out/
+.vs/
+CMakeCache.txt
+CMakeFiles/

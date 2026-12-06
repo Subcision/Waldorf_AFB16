@@ -1,0 +1,73 @@
+; =============================================================================
+; AFB16_WinUSB_x64.inf
+; Modern Windows 10 / Windows 11 (x64 & ARM64) User-Mode WinUSB Driver Package
+; for the Waldorf AFB16 Analog Filter Bank 16 (USB 2.0 High-Speed Isochronous)
+;
+; Hardware ID : USB\VID_12E6&PID_0012
+; Interface   : {8C060166-C600-455E-AA05-6F6019BB58DA}
+;
+; Why WinUSB?
+;   1. Uses Microsoft's inbox WHQL-signed kernel drivers (winusb.sys +
+;      WdfCoInstaller / USBXHCI.SYS) — zero custom ring-0 code required.
+;   2. Supports Windows 10/11 High-Speed Isochronous transfers via
+;      WinUsb_WriteIsochPipeAsap / WinUsb_ReadIsochPipeAsap, fixing the 2003
+;      AFB16usb.sys bug where USBD_START_ISO_TRANSFER_ASAP (0x00000004) was
+;      omitted on Pipe 0/1 URBs (which broke non-NEC controllers).
+;   3. Works simultaneously with native 64-bit hosts/VSTs (x64\afb16.dll) AND
+;      the original 2003 32-bit Waldorf plug-ins & Control Panel (x86\afb16.dll).
+; =============================================================================
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = USBDevice
+ClassGuid   = {88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider    = %ProviderName%
+CatalogFile = AFB16_WinUSB_x64.cat
+DriverVer   = 12/02/2026,2.0.0.0
+PnpLockdown = 1
+
+[Manufacturer]
+%MfgName% = Waldorf_Models,NTamd64,NTarm64,NTx86
+
+[Waldorf_Models.NTamd64]
+%DeviceDesc% = AFB16_WinUSB_Install, USB\VID_12E6&PID_0012
+
+[Waldorf_Models.NTarm64]
+%DeviceDesc% = AFB16_WinUSB_Install, USB\VID_12E6&PID_0012
+
+[Waldorf_Models.NTx86]
+%DeviceDesc% = AFB16_WinUSB_Install, USB\VID_12E6&PID_0012
+
+; =================== WinUSB Inbox Installation Sections ======================
+
+[AFB16_WinUSB_Install]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[AFB16_WinUSB_Install.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+
+[AFB16_WinUSB_Install.HW]
+AddReg = AFB16_Dev_AddReg
+
+[AFB16_Dev_AddReg]
+; Register Waldorf's exact original AFB16 Device Interface GUID
+HKR,,DeviceInterfaceGUIDs,0x00010000,"{8C060166-C600-455E-AA05-6F6019BB58DA}"
+; Disable USB Selective Suspend so analog filter Bias/CV clocks never glitch
+HKR,,DeviceIdleEnabled,0x00010001,0
+HKR,,DefaultIdleState,0x00010001,0
+HKR,,UserSetDeviceIdleEnabled,0x00010001,0
+
+[AFB16_WinUSB_Install.Wdf]
+KmdfService = WINUSB, WinUsb_Install
+
+[WinUsb_Install]
+KmdfLibraryVersion = 1.15
+
+; =================== Strings =================================================
+
+[Strings]
+ProviderName = "Waldorf AFB16 Open Preservation Project"
+MfgName      = "Waldorf-Music AG"
+DeviceDesc   = "Waldorf AFB16 Analog Filter Bank 16 (WinUSB x64)"

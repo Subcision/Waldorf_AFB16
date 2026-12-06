@@ -1,0 +1,86 @@
+; INF file for AFB16USB
+
+[Version]
+Signature="$CHICAGO$"
+Class=AFB16device
+ClassGUID={8368B959-321B-49C0-87FC-223182D706C4}
+Provider=%AFB16USB.Provider%
+DriverVer=07/16/2003,1.1.1.1
+CatalogFile=AFB16USB.cat
+
+[Manufacturer]
+%AFB16USB.Manufacturer%=AFB16device
+      
+[ClassInstall32]
+AddReg=AFB16USB.AddClassReg
+
+[AFB16device]
+%AFB16USB.DeviceDesc.0012%=AFB16USB.INSTALL, USB\VID_12E6&PID_0012
+
+[SourceDisksNames]
+1=%AFB16USB.DriverDiskName%,"",,
+
+[SourceDisksFiles]
+AFB16usb.sys=1
+afb16.dll=1
+afb16.cpl=1
+      
+[DestinationDirs]
+afbsys.CopyFiles=10,system32\drivers
+afbdll.CopyFiles=10
+afbcpl.CopyFiles=11
+      
+[AFB16USB.INSTALL]
+CopyFiles=afbsys.CopyFiles,afbdll.CopyFiles,afbcpl.CopyFiles
+AddReg=AFB16USB.AddRegLoader
+      
+[AFB16USB.AddClassReg]
+HKR,,,,%AFB16USB.ClassName%
+;HKR,,Icon,,"-1"
+
+[AFB16USB.AddRegLoader]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,AFB16usb.sys
+;HKR,Parameters,RegKey,0x00010001,0x0
+
+[AFB16USB.AddReg]
+;HKR,Parameters,RegKey,0x00010001,0x0
+
+[AFB16USB.INSTALL.NT]
+CopyFiles=afbsys.CopyFiles,afbdll.CopyFiles,afbcpl.CopyFiles
+AddReg=AFB16USB.AddReg
+
+[AFB16USB.INSTALL.NT.Services]
+AddService = AFB16device,0x00000002,AFB16USB_Service_Inst,AFB16USB_EventLog_Inst
+
+[AFB16USB_Service_Inst]
+DisplayName     = %AFB16USB.DeviceDesc%
+ServiceType     = 1 ;%SERVICE_KERNEL_DRIVER%
+StartType       = 3 ;%SERVICE_DEMAND_START%
+ErrorControl    = 1 ;%SERVICE_ERROR_NORMAL%
+ServiceBinary   = %10%\system32\drivers\AFB16usb.sys
+
+[AFB16USB_EventLog_Inst]
+AddReg=AFB16USB.AddEventLogReg
+
+[AFB16USB.AddEventLogReg]
+HKR,,EventMessageFile,0x00020000,"%%SystemRoot%%\System32\IoLogMsg.dll;%%SystemRoot%%\System32\drivers\AFB16usb.sys"
+HKR,,TypesSupported,0x00010001,7
+
+[afbsys.CopyFiles]
+AFB16usb.sys
+
+[afbdll.CopyFiles]
+afb16.dll
+
+[afbcpl.CopyFiles]
+afb16.cpl
+
+;---------------------------------------------------------------;
+      
+[Strings]
+AFB16USB.Provider="Waldorf-Music AG"
+AFB16USB.Manufacturer="Waldorf Music AG"
+AFB16USB.DeviceDesc.0012="Waldorf AFB16 USB-Device"
+AFB16USB.ClassName="Waldorf AFB16 Analog Filter Bank"
+AFB16USB.DriverDiskName="AFB16 Installation CD" 

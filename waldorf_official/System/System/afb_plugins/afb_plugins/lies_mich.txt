@@ -1,0 +1,15 @@
+Lieber AFB-User,
+
+in diesem Ordner befinden sich folgende Dateien:
+
+* afb_plugins.exe
+    Diese Datei enthält den Installer für das Messing Plug-In, das Update des PPG red und das 
+    ROT Plug-In.
+    Klicken Sie die .exe Datei einfach doppelt an und folgen Sie den Anweisungen auf Ihrem Bild-
+    schirm.
+
+* afb_plugins_chnglog.txt
+    Diese Datei enthält die Änderungen der Plug-Ins im Text-Format.
+
+Ihr Waldorf-Music Team
+------------------------------------------------------------------------------------
