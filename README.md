@@ -34,8 +34,10 @@ Historically never posted online (distributed only via private email to `afbsdk@
 
 ---
 
-### 3. [`docs/`](docs) — Hardware, Driver & USB Wire Protocol Manual
-- [`AFB16_Technical_Manual.md`](docs/AFB16_Technical_Manual.md) — Complete technical manual: `REV 1.4` PCB breakdown, USB endpoints, legacy WDM IOCTLs, the `USBD_START_ISO_TRANSFER_ASAP` bug analysis, byte-exact `1,580`-byte OUT (`0xAFB0..0xDEAD`) & `1,536`-byte IN (`0xAC00/0xAD00`) Isochronous frame formats, closed-loop 44.1 kHz FIFO PLL, 32-trimpot 10-bit serial DAC bit-packing, 7-point self-oscillation tuning math, and `.afb` firmware format.
+### 3. [`docs/`](docs) — Master Compendium Wiki, Hardware & USB Wire Protocol Manual
+- [**`AFB16_Compendium_Wiki.html`**](docs/AFB16_Compendium_Wiki.html) — Standalone, zero-dependency interactive HTML Wiki compiled from `AFB16_Compendium.md` (sidebar TOC, instant full-text search, dark/light toggle, interactive 1 ms USB Isochronous byte-map inspector, and live 16-bit CV DAC / `AFBGetLatency()` PDC calculator). Rebuild via `python docs/build_wiki.py`.
+- [**`AFB16_Compendium.md`**](docs/AFB16_Compendium.md) — Single-file canonical Markdown compendium consolidating all project intelligence: history & team credits, REV 1.4 PCB & electrical specs, NEC/PCMCIA `ASAP` bug forensics, USB wire protocol & 44.1 kHz PLL, calibration/trimpot math, `.afb` firmware & `0x16111964` easter eggs, 2003 vs. WinUSB v2 memory maps, all 28 SDK/CPL exports, ROT/Messing/PPG Red specs & full MIDI CC maps, KUPFER DSP/64-param/16-preset reference, parity/tail-risk audit, and full binary inventory.
+- [`AFB16_Technical_Manual.md`](docs/AFB16_Technical_Manual.md) — Original focused hardware, WDM IOCTL & wire protocol manual.
 
 ---
 
