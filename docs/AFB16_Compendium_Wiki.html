@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waldorf AFB16 — Master Engineering Compendium &amp; Preservation Wiki</title>
+<style>
+:root {
+  --bg: #111317;
+  --bg-elev: #181b21;
+  --bg-card: #1d2129;
+  --bg-code: #14171d;
+  --border: #2b313d;
+  --text: #e6e9ef;
+  --text-muted: #9aa3b2;
+  --heading: #f5f7fb;
+  --ruby: #dc2638;
+  --ruby-soft: rgba(220, 38, 56, 0.14);
+  --copper: #d18252;
+  --copper-soft: rgba(209, 130, 82, 0.14);
+  --cyan: #48b8d0;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+}
+html[data-theme="light"] {
+  --bg: #f6f7f9;
+  --bg-elev: #ffffff;
+  --bg-card: #ffffff;
+  --bg-code: #f0f2f6;
+  --border: #d8dee8;
+  --text: #1f2430;
+  --text-muted: #586274;
+  --heading: #10141d;
+  --ruby: #c41e2e;
+  --ruby-soft: rgba(196, 30, 46, 0.09);
+  --copper: #a85c2d;
+  --copper-soft: rgba(168, 92, 45, 0.10);
+  --cyan: #0f7890;
+  --shadow: 0 6px 20px rgba(16, 20, 29, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+/* Signature AFB16 Red Acrylic Top Bar */
+.acrylic-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8e111d 0%, var(--ruby) 35%, #ff4757 50%, var(--ruby) 65%, #8e111d 100%);
+  z-index: 1000;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 100vh;
+  padding-top: 4px;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 4px;
+  height: calc(100vh - 4px);
+  overflow-y: auto;
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.brand-title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+.brand-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin-top: 2px;
+}
+.theme-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--ruby); }
+
+.search-wrap { position: relative; }
+.search-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  padding: 8px 34px 8px 11px;
+  font-size: 13px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--ruby); box-shadow: 0 0 0 2px var(--ruby-soft); }
+.search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 5px;
+  pointer-events: none;
+}
+.search-meta {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.search-meta.visible { display: flex; }
+.search-nav button {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.toc-list, .toc-children { list-style: none; margin: 0; padding: 0; }
+.toc-group { margin-bottom: 4px; }
+.toc-main {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+}
+.toc-main:hover { background: var(--bg-card); }
+.toc-main.active {
+  background: var(--ruby-soft);
+  color: var(--heading);
+  border-left-color: var(--ruby);
+}
+.toc-children { padding-left: 14px; margin-top: 2px; }
+.toc-sub {
+  display: block;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 4px;
+}
+.toc-sub:hover { color: var(--text); background: var(--bg-card); }
+.toc-lab { color: var(--copper); font-weight: 600; }
+
+/* Main Content */
+.main {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 44px 80px;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, var(--bg-elev) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ruby);
+  border-radius: 10px;
+  padding: 26px 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+.hero-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ruby);
+  margin-bottom: 8px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--heading);
+  letter-spacing: -0.015em;
+}
+.hero p { margin: 0 0 16px; color: var(--text-muted); max-width: 78ch; }
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.chip.ruby { border-color: var(--ruby); color: var(--ruby); background: var(--ruby-soft); }
+.chip.copper { border-color: var(--copper); color: var(--copper); background: var(--copper-soft); }
+
+/* Sections & Typography */
+.wiki-section {
+  margin-bottom: 42px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+}
+h2 {
+  font-size: 21px;
+  color: var(--heading);
+  margin: 0 0 14px;
+  padding-top: 8px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 16.5px;
+  color: var(--heading);
+  margin: 22px 0 10px;
+}
+h4 {
+  font-size: 14.5px;
+  color: var(--copper);
+  margin: 16px 0 8px;
+}
+.h-anchor {
+  margin-left: 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0;
+  font-weight: 400;
+}
+h2:hover .h-anchor, h3:hover .h-anchor, h4:hover .h-anchor { opacity: 0.85; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--copper);
+  background: var(--copper-soft);
+  border-radius: 0 6px 6px 0;
+}
+blockquote p { margin: 0; }
+ul, ol { padding-left: 22px; margin: 8px 0 14px; }
+li { margin-bottom: 6px; }
+
+/* Code & Diagrams */
+.code-block {
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-code);
+}
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.copy-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.copy-btn:hover { color: var(--text); border-color: var(--ruby); }
+.code-block pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.code-block pre code { background: none; border: none; padding: 0; font-size: inherit; }
+.diagram-block pre { color: var(--copper); font-size: 12px; }
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elev);
+}
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+thead th {
+  background: var(--bg-card);
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(128, 128, 128, 0.05); }
+
+/* Offline Math Styling */
+.math-block {
+  margin: 12px 0;
+  padding: 12px 16px;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15.5px;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.math-inline { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+.math-txt { font-family: var(--sans); font-style: normal; font-size: 0.9em; }
+.math-frac { display: inline-flex; flex-direction: column; text-align: center; vertical-align: middle; margin: 0 3px; font-size: 0.9em; }
+.math-frac .num { border-bottom: 1px solid var(--text); padding: 0 4px 1px; }
+.math-frac .den { padding: 1px 4px 0; }
+.math-brace { font-size: 2.2em; line-height: 1; font-weight: 200; }
+.math-cases { width: auto; border: none; }
+.math-cases td { border: none; padding: 3px 10px; }
+.math-cases .case-cond { color: var(--text-muted); font-style: italic; }
+
+/* Interactive Hardware Lab */
+.lab-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.lab-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.lab-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.lab-card-head h3 { margin: 0; font-size: 15.5px; }
+.lab-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--copper);
+  background: var(--copper-soft);
+  border: 1px solid var(--copper);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.seg-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.seg-btn {
+  background: var(--bg);
+  color: var(--text-muted);
+  border: none;
+  padding: 5px 11px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.seg-btn.active { background: var(--ruby); color: #fff; }
+.frame-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.frame-seg {
+  flex: 1 1 auto;
+  min-width: 90px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.frame-seg:hover, .frame-seg.active {
+  border-color: var(--ruby);
+  background: var(--ruby-soft);
+}
+.frame-seg .f-off { display: block; font-size: 10px; color: var(--text-muted); }
+.frame-detail {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.calc-grid { display: grid; gap: 12px; margin-bottom: 14px; }
+.calc-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--text-muted); }
+.calc-grid label strong { color: var(--heading); font-family: var(--mono); }
+.calc-grid input[type="range"] { width: 100%; accent-color: var(--ruby); }
+.calc-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.calc-row-3 select, .calc-row-3 input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+.calc-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.readout {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+}
+.readout.accent { border-color: var(--copper); background: var(--copper-soft); }
+.ro-k { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.ro-v { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--heading); margin: 2px 0; }
+.ro-s { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+
+/* Search Highlights */
+mark.wiki-hit {
+  background: #f59e0b;
+  color: #111;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+mark.wiki-hit.current {
+  background: var(--ruby);
+  color: #fff;
+  outline: 2px solid var(--ruby);
+}
+
+/* Mobile drawer */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 999;
+  background: var(--ruby);
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    left: -320px;
+    top: 4px;
+    width: 300px;
+    z-index: 950;
+    transition: left 0.2s ease;
+    box-shadow: var(--shadow);
+  }
+  .sidebar.open { left: 0; }
+  .mobile-toggle { display: block; }
+  .main { padding: 24px 18px 80px; }
+  .calc-readouts { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+  .acrylic-bar, .sidebar, .mobile-toggle, .copy-btn, .lab-section { display: none !important; }
+  .layout { display: block; }
+  .main { max-width: none; padding: 0; }
+  body { background: #fff; color: #000; }
+}
+</style>
+</head>
+<body>
+<div class="acrylic-bar"></div>
+<button class="mobile-toggle" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div>
+        <span class="brand-title">Waldorf AFB16 Wiki</span>
+        <span class="brand-sub">Master Compendium · VID 12E6 / PID 0012</span>
+      </div>
+      <button class="theme-btn" type="button" id="themeBtn" onclick="toggleTheme()">Light</button>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="wikiSearch" class="search-input" placeholder="Search registers, CCs, API, DSP..." autocomplete="off">
+      <span class="search-kbd">/</span>
+      <div class="search-meta" id="searchMeta">
+        <span id="searchCount">0 matches</span>
+        <span class="search-nav">
+          <button type="button" onclick="stepHit(-1)">&uarr;</button>
+          <button type="button" onclick="stepHit(1)">&darr;</button>
+        </span>
+      </div>
+    </div>
+
+    <nav aria-label="Compendium Contents">
+      <ul class="toc-list">
+        <li class="toc-group"><a class="toc-main toc-lab" href="#interactive-hardware-lab">&#9881; Interactive Hardware Lab</a></li>
+        <li class="toc-group"><a class="toc-main" href="#1-project-history-provenance-credits">1. Project History, Provenance &amp; Credits</a><ul class="toc-children"><li><a class="toc-sub" href="#11-historical-timeline">1.1 Historical Timeline</a></li><li><a class="toc-sub" href="#12-original-waldorf-development-team-2003">1.2 Original Waldorf Development Team (2003)</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#2-hardware-architecture-pcb-electrical-specifications">2. Hardware Architecture, PCB &amp; Electrical Specifications</a><ul class="toc-children"><li><a class="toc-sub" href="#21-physical-electrical-specifications">2.1 Physical &amp; Electrical Specifications</a></li><li><a class="toc-sub" href="#22-internal-rev-14-pcb-architecture">2.2 Internal REV 1.4 PCB Architecture</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#3-forensics-the-23-year-nec-pcmcia-usb-20-bug-legacy-wdm-driver">3. Forensics: The 23-Year NEC / PCMCIA USB 2.0 Bug &amp; Legacy WDM Driver</a><ul class="toc-children"><li><a class="toc-sub" href="#31-solving-the-nec-upd720100-pcmcia-compatibility-mystery">3.1 Solving the NEC uPD720100 / PCMCIA Compatibility Mystery</a></li><li><a class="toc-sub" href="#32-legacy-afb16usbsys-ioctl-reference">3.2 Legacy AFB16usb.sys IOCTL Reference</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#4-usb-descriptors-byte-exact-isochronous-wire-protocol">4. USB Descriptors &amp; Byte-Exact Isochronous Wire Protocol</a><ul class="toc-children"><li><a class="toc-sub" href="#41-usb-identifiers-endpoint-topology">4.1 USB Identifiers &amp; Endpoint Topology</a></li><li><a class="toc-sub" href="#42-isochronous-out-frame-1580-bytes-0x62c-every-1-ms">4.2 Isochronous OUT Frame (1,580 bytes = 0x62C every 1 ms)</a></li><li><a class="toc-sub" href="#43-isochronous-in-frame-1536-bytes-0x600-every-1-ms">4.3 Isochronous IN Frame (1,536 bytes = 0x600 every 1 ms)</a></li><li><a class="toc-sub" href="#44-closed-loop-441-khz-fifo-phase-locked-loop-pll">4.4 Closed-Loop 44.1 kHz FIFO Phase-Locked Loop (PLL)</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#5-analog-calibration-trimpot-bit-packing-7-point-tuning-math">5. Analog Calibration, Trimpot Bit-Packing &amp; 7-Point Tuning Math</a><ul class="toc-children"><li><a class="toc-sub" href="#51-parameter-to-dac-transfer-curves-binary-verified">5.1 Parameter-to-DAC Transfer Curves (Binary-Verified)</a></li><li><a class="toc-sub" href="#52-32-trimpot-10-bit-serial-dac-bit-packing-afb16dll-0x10005cd0-0x10005e80">5.2 32-Trimpot 10-Bit Serial DAC Bit-Packing (afb16.dll 0x10005cd0 &amp; 0x10005e80)</a></li><li><a class="toc-sub" href="#53-7-point-self-oscillation-tuning-12-point-calibration-table">5.3 7-Point Self-Oscillation Tuning &amp; 12-Point Calibration Table</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#6-firmware-format-afb-stefan-stenzels-0x16111964-easter-eggs">6. Firmware Format (.afb) &amp; Stefan Stenzel&#x27;s 0x16111964 Easter Eggs</a></li>
+<li class="toc-group"><a class="toc-main" href="#7-memory-maps-2003-afbmem-afbx-vs-modern-winusb-v2-shared-state">7. Memory Maps: 2003 &quot;afbmem&quot; / &#x27;AFBX&#x27; vs. Modern WinUSB v2 Shared State</a><ul class="toc-children"><li><a class="toc-sub" href="#71-original-2003-afbmem-shared-section-0x183ea8-1588904-bytes">7.1 Original 2003 &quot;afbmem&quot; Shared Section (0x183EA8 = 1,588,904 bytes)</a></li><li><a class="toc-sub" href="#72-original-2003-afbx-kernel-dma-buffer-0x1860d0-1597648-bytes">7.2 Original 2003 &#x27;AFBX&#x27; Kernel DMA Buffer (0x1860D0 = 1,597,648 bytes)</a></li><li><a class="toc-sub" href="#73-modern-cross-bitness-shared-state-localwaldorfafb16_winusb_v2">7.3 Modern Cross-Bitness Shared State (Local\WaldorfAFB16_WinUSB_v2)</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#8-modern-windows-1011-x64-x86-winusb-runtime-driver_x64">8. Modern Windows 10/11 x64 &amp; x86 WinUSB Runtime (driver_x64/)</a><ul class="toc-children"><li><a class="toc-sub" href="#81-key-components">8.1 Key Components</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#9-reconstructed-waldorf-afb16-cc-sdk-reference-sdk">9. Reconstructed Waldorf AFB16 C/C++ SDK Reference (sdk/)</a><ul class="toc-children"><li><a class="toc-sub" href="#91-integration-pattern">9.1 Integration Pattern</a></li><li><a class="toc-sub" href="#92-constants-handles-error-codes">9.2 Constants, Handles &amp; Error Codes</a></li><li><a class="toc-sub" href="#93-public-sdk-exports-17-functions-afbinit0">9.3 Public SDK Exports (17 Functions — AFBInit(0))</a></li><li><a class="toc-sub" href="#94-private-control-panel-exports-11-functions-afbinit0x16111964">9.4 Private / Control Panel Exports (11 Functions — AFBInit(0x16111964))</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#10-original-2003-waldorf-vst-suite-ppg-red-soundbanks-plugins_unpacked">10. Original 2003 Waldorf VST Suite &amp; PPG Red Soundbanks (plugins_unpacked/)</a><ul class="toc-children"><li><a class="toc-sub" href="#101-waldorf-rot-rotdll-analog-filter-step-sequencer">10.1 Waldorf **ROT** (rot.dll) — Analog Filter Step Sequencer</a></li><li><a class="toc-sub" href="#102-waldorf-messing-messingdll-v10-analog-overdrive">10.2 Waldorf **Messing** (messing.dll, v1.0) — Analog Overdrive</a></li><li><a class="toc-sub" href="#103-waldorf-ppg-red-ppg-reddll-v121-analog-filtered-ppg-wave-vsti">10.3 Waldorf **PPG Red** (PPG red.dll, v1.21) — Analog-Filtered PPG Wave VSTi</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#11-afb16-kupfer-modern-64-bit-vst3-vst2-standalone-workstation-plugin_kupfer">11. AFB16 KUPFER — Modern 64-Bit VST3 / VST2 / Standalone Workstation (plugin_kupfer/)</a><ul class="toc-children"><li><a class="toc-sub" href="#111-build-targets-binary-identifiers">11.1 Build Targets &amp; Binary Identifiers</a></li><li><a class="toc-sub" href="#112-dual-mode-engine-real-afb16-usb-hardware-2x-oversampled-zdf-analog-twin">11.2 Dual-Mode Engine: Real AFB16 USB Hardware + 2x-Oversampled ZDF Analog Twin</a></li><li><a class="toc-sub" href="#113-the-8-routing-synthesis-topologies-kupferenginemode">11.3 The 8 Routing &amp; Synthesis Topologies (KupferEngineMode)</a></li><li><a class="toc-sub" href="#114-scales-exciters-64-parameters-16-factory-presets">11.4 Scales, Exciters, 64 Parameters &amp; 16 Factory Presets</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#12-windows-1011-installation-calibration-daw-setup-build-guide">12. Windows 10/11 Installation, Calibration, DAW Setup &amp; Build Guide</a><ul class="toc-children"><li><a class="toc-sub" href="#121-bind-usbvid_12e6pid_0012-to-winusb">12.1 Bind USB\VID_12E6&amp;PID_0012 to WinUSB</a></li><li><a class="toc-sub" href="#122-install-dual-bitness-afb16dll-runtimes-control-panel-admin-powershell">12.2 Install Dual-Bitness afb16.dll Runtimes &amp; Control Panel (Admin PowerShell)</a></li><li><a class="toc-sub" href="#123-verify-warm-up-calibrate-tune">12.3 Verify, Warm Up, Calibrate &amp; Tune</a></li><li><a class="toc-sub" href="#124-daw-plug-in-installation">12.4 DAW Plug-In Installation</a></li><li><a class="toc-sub" href="#125-rebuilding-everything-from-source-visual-studio-2022">12.5 Rebuilding Everything from Source (Visual Studio 2022)</a></li></ul></li>
+<li class="toc-group"><a class="toc-main" href="#13-engineering-audit-parity-status-known-gaps-tail-risks">13. Engineering Audit: Parity Status, Known Gaps &amp; Tail Risks</a></li>
+<li class="toc-group"><a class="toc-main" href="#14-complete-archival-binary-inventory">14. Complete Archival &amp; Binary Inventory</a><ul class="toc-children"><li><a class="toc-sub" href="#141-compiled-binaries-pe-metadata-sha-256-prefixes">14.1 Compiled Binaries (PE Metadata &amp; SHA-256 Prefixes)</a></li><li><a class="toc-sub" href="#142-source-documentation-media-map">14.2 Source, Documentation &amp; Media Map</a></li></ul></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main" id="wikiContent">
+    <header class="hero">
+      <div class="hero-kicker">Waldorf-Music AG (2003) &middot; Open Preservation &amp; x64 Revival Archive</div>
+      <h1>Waldorf AFB16 — Master Engineering Compendium</h1>
+      <p>Complete single-file wiki consolidating hardware &amp; REV 1.4 PCB documentation, USB 2.0 Isochronous wire-protocol forensics, the NEC/PCMCIA <code>ASAP</code> bug root cause, reconstructed 28-export C/C++ SDK, Windows 10/11 x64/x86 WinUSB runtime, 2003 VST suite (ROT, Messing, PPG Red + MIDI CC maps), and the 16-channel <strong>KUPFER</strong> workstation.</p>
+      <div class="hero-chips">
+        <span class="chip ruby">USB 2.0 HS · VID_12E6&amp;PID_0012</span>
+        <span class="chip">16 Discrete Analog Filters + +54 dB VCAs</span>
+        <span class="chip">28 SDK &amp; CPL Exports (0x16111964)</span>
+        <span class="chip copper">KUPFER x64 VST3 / VST2 / Standalone</span>
+        <span class="chip">Source: docs/AFB16_Compendium.md</span>
+      </div>
+    </header>
+
+    
+<section class="wiki-section lab-section" id="interactive-hardware-lab" data-title="Interactive Hardware Lab: USB Wire Inspector & DAC/PDC Calculator">
+  <h2>Interactive Hardware Lab: USB Wire Inspector &amp; DAC/PDC Calculator<a class="h-anchor" href="#interactive-hardware-lab" aria-label="Link to section">#</a></h2>
+  <p class="lab-intro">Binary-verified reference tools derived directly from <code>AFB16usb.sys</code>, <code>afb16.dll</code>, and <code>afb16_winusb.c</code>. Click any byte region in the USB Isochronous frame map or dial parameters below to verify exact 16-bit DAC words and PDC latency.</p>
+
+  <div class="lab-grid">
+    <!-- 1. USB Wire Frame Byte Inspector -->
+    <div class="lab-card">
+      <div class="lab-card-head">
+        <h3>1 ms USB 2.0 Isochronous Frame Map</h3>
+        <div class="seg-toggle" role="tablist">
+          <button type="button" class="seg-btn active" id="btnOutFrame" onclick="selectFrameType('out')">OUT · 1,580 B (0x62C)</button>
+          <button type="button" class="seg-btn" id="btnInFrame" onclick="selectFrameType('in')">IN · 1,536 B (0x600)</button>
+        </div>
+      </div>
+      <div id="frameMapBar" class="frame-bar"></div>
+      <div id="frameDetail" class="frame-detail"></div>
+    </div>
+
+    <!-- 2. DAC & PDC Calculator -->
+    <div class="lab-card">
+      <div class="lab-card-head">
+        <h3>CV DAC Curves &amp; PDC Latency Calculator</h3>
+        <span class="lab-tag">12-Point Factory Table</span>
+      </div>
+      <div class="calc-grid">
+        <label>
+          <span>Cutoff Pitch (MIDI <strong id="lblMidi">69.0</strong> · <strong id="lblHz">440.0 Hz</strong>)</span>
+          <input type="range" id="rngMidi" min="12" max="135" step="0.5" value="69" oninput="updateCalc()">
+        </label>
+        <label>
+          <span>Resonance (<strong id="lblRes">0.50</strong>)</span>
+          <input type="range" id="rngRes" min="0" max="1" step="0.01" value="0.50" oninput="updateCalc()">
+        </label>
+        <label>
+          <span>Overdrive VCA (<strong id="lblDrive">0.25</strong> · <strong id="lblDriveDb">+13.5 dB</strong>)</span>
+          <input type="range" id="rngDrive" min="0" max="1" step="0.01" value="0.25" oninput="updateCalc()">
+        </label>
+        <div class="calc-row-3">
+          <label>
+            <span>Host Rate (Hz)</span>
+            <select id="selSr" onchange="updateCalc()">
+              <option value="44100">44,100</option>
+              <option value="48000" selected>48,000</option>
+              <option value="88200">88,200</option>
+              <option value="96000">96,000</option>
+              <option value="192000">192,000</option>
+            </select>
+          </label>
+          <label>
+            <span>Block Size</span>
+            <select id="selBlk" onchange="updateCalc()">
+              <option value="64">64</option>
+              <option value="128">128</option>
+              <option value="256">256</option>
+              <option value="512" selected>512</option>
+              <option value="1024">1024</option>
+              <option value="2048">2048</option>
+            </select>
+          </label>
+          <label>
+            <span>CPL Latency</span>
+            <input type="number" id="numLat" min="16" max="128" step="2" value="64" oninput="updateCalc()">
+          </label>
+        </div>
+      </div>
+      <div class="calc-readouts">
+        <div class="readout"><span class="ro-k">Cutoff DAC</span><span class="ro-v" id="outCutDac">0x4E96</span><span class="ro-s" id="outCutDec">20,118</span></div>
+        <div class="readout"><span class="ro-k">Resonance DAC</span><span class="ro-v" id="outResDac">0x6FC9</span><span class="ro-s" id="outResNote">Linear</span></div>
+        <div class="readout"><span class="ro-k">Drive VCA DAC</span><span class="ro-v" id="outDrvDac">0x26AE</span><span class="ro-s" id="outDrvNote">Warmth</span></div>
+        <div class="readout accent"><span class="ro-k">AFBGetLatency()</span><span class="ro-v" id="outPdc">4,273 smp</span><span class="ro-s" id="outPdcMs">89.0 ms</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <blockquote><p><strong>Canonical single-source reference</strong> for the <strong>Waldorf AFB16 (Analog Filter Bank 16)</strong> preservation archive, hardware &amp; USB 2.0 wire-protocol reverse engineering, reconstructed 2003 C/C++ SDK, modern 64-bit/32-bit Windows 10/11 WinUSB runtime, unpacked 2003 Waldorf VST suite (<strong>ROT</strong>, <strong>Messing</strong>, <strong>PPG Red</strong>), and the modern <strong>KUPFER</strong> 64-bit VST3/VST2/Standalone workstation.</p></blockquote>
+<section class="wiki-section" id="1-project-history-provenance-credits" data-title="1. Project History, Provenance &amp; Credits">
+<h2>1. Project History, Provenance &amp; Credits<a class="h-anchor" href="#1-project-history-provenance-credits" aria-label="Link to section">#</a></h2>
+<h3 id="11-historical-timeline">1.1 Historical Timeline<a class="h-anchor" href="#11-historical-timeline" aria-label="Link to section">#</a></h3>
+<p>The <strong>Waldorf AFB16 (Analog Filter Bank 16)</strong> was released in summer 2003 by <strong>Waldorf-Music AG</strong> (Schloss Ahrenthal, D-53489 Sinzig, Germany). It was the first commercial 19-inch rackmount hardware unit designed to stream <strong>16 channels of real discrete analog lowpass filters and overdrive VCAs</strong> directly into a DAW over <strong>USB 2.0 High-Speed (480 Mbps) Isochronous</strong> audio—with <strong>zero analog audio jacks</strong> on the chassis.</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Date</th><th style="text-align:left">Milestone</th></tr></thead><tbody><tr><td style="text-align:left"><strong>2003-01-10</strong></td><td style="text-align:left">EU Declaration of Conformity signed by Wolfgang Düren (Sinzig, Germany; EN 50082-1, EN 50081-1, EN 60065).</td></tr><tr><td style="text-align:left"><strong>2003-03</strong></td><td style="text-align:left">AFB16 User&#x27;s Manual v1.0 published (Holger Steinbrink).</td></tr><tr><td style="text-align:left"><strong>2003-07-16</strong></td><td style="text-align:left"><code>AFB16usb.inf</code> version stamped <code>1.1.1.1</code> (<code>DriverVer=07/16/2003,1.1.1.1</code>).</td></tr><tr><td style="text-align:left"><strong>2003-07-18</strong></td><td style="text-align:left">Final 32-bit WDM driver suite compiled: <code>AFB16usb.sys</code> (<code>11:04 UTC</code>), <code>afb16.dll</code> (<code>11:06 UTC</code>), <code>afb16.cpl</code> (<code>11:07 UTC</code>).</td></tr><tr><td style="text-align:left"><strong>2003-09-13</strong></td><td style="text-align:left">Final 32-bit VST suite compiled: <code>rot.dll</code> (<code>01:54 UTC</code>), <code>PPG red.dll</code> v1.21 (<code>01:56 UTC</code>), <code>messing.dll</code> v1.0 (<code>01:58 UTC</code>), packaged into MindVision Installer VISE <code>afb_plugins.exe</code>.</td></tr><tr><td style="text-align:left"><strong>2004-02-04</strong></td><td style="text-align:left">Original <strong>Waldorf-Music AG</strong> files for insolvency—less than five months after the VST build and over 14 months before Windows XP Professional x64 Edition shipped (2005-04-25).</td></tr><tr><td style="text-align:left"><strong>2026-12-02</strong></td><td style="text-align:left">Clean-room binary reverse engineering, SDK reconstruction, x64/x86 WinUSB driver runtime, and <strong>AFB16 KUPFER</strong> VST3/VST2/Standalone workstation built and archived.</td></tr></tbody></table></div>
+<p><strong>Rarity &amp; SDK Recovery</strong>: Estimated surviving AFB16 hardware population is in the low dozens worldwide. Waldorf&#x27;s official C/C++ SDK was never posted publicly—it was distributed exclusively via private email to <code>afbsdk@waldorf-music.de</code> (as documented in the bilingual <code>readme.txt</code>). The SDK in this repository was reconstructed byte-for-byte from <code>afb16.dll</code>, <code>afb16.cpl</code>, and the static <code>afblib.obj</code> / <code>CAFBFilter</code> wrapper linked into <code>rot.dll</code>, <code>messing.dll</code>, and <code>PPG red.dll</code>.</p>
+<h3 id="12-original-waldorf-development-team-2003">1.2 Original Waldorf Development Team (2003)<a class="h-anchor" href="#12-original-waldorf-development-team-2003" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Role</th><th style="text-align:left">Credits</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Head / Idea &amp; Concept</strong></td><td style="text-align:left">Wolfgang Düren</td></tr><tr><td style="text-align:left"><strong>AFB16 Firmware &amp; System Software</strong></td><td style="text-align:left">Stefan Stenzel</td></tr><tr><td style="text-align:left"><strong>USB 2.0 WDM Driver (<code>AFB16usb.sys</code>)</strong></td><td style="text-align:left">Dietmar Hoppe-Jagonak, Stefan Stenzel</td></tr><tr><td style="text-align:left"><strong>SDK (<code>afbsdk.h</code> / <code>afblib</code>)</strong></td><td style="text-align:left">Wolfram M. Franke, Stefan Stenzel</td></tr><tr><td style="text-align:left"><strong>VST Plug-Ins (ROT, Messing, PPG Red)</strong></td><td style="text-align:left">Wolfram M. Franke, Stefan Stenzel (Graphic Design for Messing: Wolfram M. Franke)</td></tr><tr><td style="text-align:left"><strong>Hardware Engineering</strong></td><td style="text-align:left">Thomas Kircher</td></tr><tr><td style="text-align:left"><strong>Industrial Design &amp; Housing</strong></td><td style="text-align:left">Axel Hartmann, Holger Steinbrink (Design); Martin Neideck, Frank Schneider (Housing)</td></tr><tr><td style="text-align:left"><strong>Manuals, Layout &amp; Beta Testing</strong></td><td style="text-align:left">Holger &quot;Tsching&quot; Steinbrink, Jürgen Fornoff, Jörg Hüttner, Graham Hunter (English proofing)</td></tr></tbody></table></div>
+</section>
+<section class="wiki-section" id="2-hardware-architecture-pcb-electrical-specifications" data-title="2. Hardware Architecture, PCB &amp; Electrical Specifications">
+<h2>2. Hardware Architecture, PCB &amp; Electrical Specifications<a class="h-anchor" href="#2-hardware-architecture-pcb-electrical-specifications" aria-label="Link to section">#</a></h2>
+<h3 id="21-physical-electrical-specifications">2.1 Physical &amp; Electrical Specifications<a class="h-anchor" href="#21-physical-electrical-specifications" aria-label="Link to section">#</a></h3>
+<p>Verified from the official English manual (<code>afb_manual_english.pdf</code>, p. 60):</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Specification</th><th style="text-align:left">Value</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Form Factor</strong></td><td style="text-align:left">19-inch 2U rackmount chassis (non-standalone; requires USB 2.0 host)</td></tr><tr><td style="text-align:left"><strong>Dimensions (W × H × D)</strong></td><td style="text-align:left"><code>482 mm × 89 mm × 208 mm</code></td></tr><tr><td style="text-align:left"><strong>Weight</strong></td><td style="text-align:left"><code>3.6 kg</code></td></tr><tr><td style="text-align:left"><strong>Power Supply</strong></td><td style="text-align:left">Internal universal AC (<code>100–240 V AC</code>), max current <code>0.8 A</code>, max power <code>12 W</code></td></tr><tr><td style="text-align:left"><strong>Rear Panel I/O</strong></td><td style="text-align:left">AC power socket + USB 2.0 High-Speed jack (max cable length <code>5 m</code>). <strong>No analog audio jacks.</strong></td></tr><tr><td style="text-align:left"><strong>Front Panel Controls</strong></td><td style="text-align:left">Power button + status LED, USB activity LED, <strong>16 analog filter activity LEDs</strong>, signature red acrylic inlay</td></tr><tr><td style="text-align:left"><strong>Power-On Calibration Sequence</strong></td><td style="text-align:left">Power LED lights &rarr; USB LED lights when host detected &rarr; 16 filter LEDs illuminate during boot-time analog circuit calibration &rarr; filter LEDs extinguish when ready. Reset by power-cycling the front-panel switch.</td></tr><tr><td style="text-align:left"><strong>Regulatory Compliance</strong></td><td style="text-align:left">CE (<code>89/336/EC</code>, <code>EN 50082-1:1992</code>, <code>EN 50081-1:1992</code>, <code>EN 60065:1993</code>), FCC Part 15 Class B, Canadian DOC Class B</td></tr></tbody></table></div>
+<h3 id="22-internal-rev-14-pcb-architecture">2.2 Internal <code>REV 1.4</code> PCB Architecture<a class="h-anchor" href="#22-internal-rev-14-pcb-architecture" aria-label="Link to section">#</a></h3>
+<p>Verified from the official high-resolution internal board photograph (<a href="../waldorf_official/Photos/Photos/afb_board.tif"> PH0 </a>, silkscreen <code>AFB 1.4</code> / <code>REV 1.4</code>):</p>
+<div class="code-block diagram-block"><div class="code-head"><span class="code-lang">ARCHITECTURE</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code>                   +-------------------------------------------+
+                   |         USB 2.0 High-Speed (480 Mbps)     |
+                   |    Isoch OUT (1580 B/ms) / IN (1536 B/ms) |
+                   +---------------------+---------------------+
+                                         |
+                   +---------------------v---------------------+
+                   |   USB 2.0 Digital &amp; CV DAC Daughterboard  |
+                   | - AD7545AKR Multiplying DACs (Cutoff/Res/ |
+                   |   Drive per channel)                      |
+                   | - 4 x 8-ch 8-bit Serial Trimpot DAC Banks |
+                   |   (32 trimpots: trimPotA &amp; trimPotB x 16) |
+                   +----------+--------------------+-----------+
+                              |                    |
+               +--------------v--------+  +--------v-----------------+
+               |  CV / Demux Control   |  | 16-Ch 16-Bit ADC / DAC   |
+               |  Card (S/H &amp; Slopes)  |  | Audio Converter Card     |
+               +--------------+--------+  | (Nominal 44.1 kHz PCM)   |
+                              |           +--------+-----------------+
+                              |                    |
+        +---------------------+--------------------+---------------------+
+        |                     |                    |                     |
+  +-----v-----+         +-----v-----+        +-----v-----+         +-----v-----+
+  | Filter    |         | Filter    |        | Filter    |         | Filter    |
+  | SIMM #1   |         | SIMM #2   |        | SIMM #3   |         | SIMM #4   |
+  | Ch 01..04 |         | Ch 05..08 |        | Ch 09..12 |         | Ch 13..16 |
+  +-----------+         +-----------+        +-----------+         +-----------+
+    Each channel: Discrete 24 dB / 12 dB Resonant Lowpass Filter -&gt; +54 dB Overdrive VCA</code></pre></div>
+<p>Key hardware subsystems:</p>
+<ul><li><strong>4 × Vertical 4-Voice Analog Filter SIMMs</strong> (<code>16</code> discrete channels total), evolved directly from the <strong>Waldorf Q+ Analog Filter Module (AFM)</strong>.</li><li><strong>Per-Channel Signal Path</strong>: <code>16-bit 44.1 kHz DAC -&gt; Discrete Analog Resonant Lowpass Filter (switchable 4-pole 24 dB/oct or 2-pole 12 dB/oct) -&gt; Post-Filter Analog Overdrive VCA (0 to +54 dB / ~50,000% gain) -&gt; 16-bit 44.1 kHz ADC</code>.</li><li><strong>Self-Oscillation</strong>: All 16 channels self-oscillate cleanly as pure analog sine waves across <code>27.5 Hz .. &gt;7,040 Hz</code> when Resonance exceeds <code>~75%–82%</code> (analog component tolerances make exact onset channel-specific; <code>&gt;82%</code> guarantees oscillation).</li><li><strong>CV &amp; Calibration DACs</strong>: Analog Devices <strong><code>AD7545AKR</code></strong> CMOS multiplying DACs update Cutoff, Resonance, and VCA Drive every <code>1 ms</code>, paired with <strong>32 digital trimpots</strong> (<code>4 banks × 8 channels × 8 bits</code>, <code>trimPotA</code> and <code>trimPotB</code> per channel) for automated DC offset and gain calibration.</li></ul>
+</section>
+<section class="wiki-section" id="3-forensics-the-23-year-nec-pcmcia-usb-20-bug-legacy-wdm-driver" data-title="3. Forensics: The 23-Year NEC / PCMCIA USB 2.0 Bug &amp; Legacy WDM Driver">
+<h2>3. Forensics: The 23-Year NEC / PCMCIA USB 2.0 Bug &amp; Legacy WDM Driver<a class="h-anchor" href="#3-forensics-the-23-year-nec-pcmcia-usb-20-bug-legacy-wdm-driver" aria-label="Link to section">#</a></h2>
+<h3 id="31-solving-the-nec-upd720100-pcmcia-compatibility-mystery">3.1 Solving the NEC <code>uPD720100</code> / PCMCIA Compatibility Mystery<a class="h-anchor" href="#31-solving-the-nec-upd720100-pcmcia-compatibility-mystery" aria-label="Link to section">#</a></h3>
+<p>For over two decades, AFB16 owners observed that the rack <strong>only streamed reliably on Windows XP SP1 with NEC <code>uPD720100</code> PCI or PCMCIA CardBus USB 2.0 controllers</strong>, failing outright on SiS <code>7001</code> (explicitly listed as broken in Waldorf&#x27;s 2003 <code>readme.txt</code>), VIA, Intel ICH, and every newer version of Windows.</p>
+<p>Full disassembly of <a href="../waldorf_official/System/System/afb_driver/afb_driver/AFB16usb.sys"> PH0 </a> (<code>v1.1.1.1</code>, compiled <code>2003-07-18</code>, internal source path <code>c:\projects\waldorf\afb16\afbdrv\win\source\isostream.c</code>) isolated two fatal defects:</p>
+<ol><li><strong>Missing <code>USBD_START_ISO_TRANSFER_ASAP</code> (<code>0x00000004</code>) in <code>isostream.c</code> (<code>0x000119e6 .. 0x00011ba0</code>)</strong>:<ul><li><code>AFB16usb.sys</code> allocates continuous 32 ms (<code>256</code> High-Speed microframe, <code>sizeof(URB) = 0xC60</code>) <code>URB_FUNCTION_ISOCH_TRANSFER</code> (<code>0x000A</code>) URBs.</li><li>On <strong>Pipe 0 (Isoch OUT)</strong> (<code>0x11a6e..0x11acb</code>), it zeroes the URB via <code>rep stosd</code>, leaving <code>TransferFlags = 0x00000000</code> and <code>StartFrame = 0</code>.</li><li>On <strong>Pipe 1 (Isoch IN)</strong> (<code>0x11b71</code>), it sets <code>TransferFlags = 0x00000003</code> (<code>USBD_TRANSFER_DIRECTION_IN | USBD_SHORT_TRANSFER_OK</code>) and <code>StartFrame = 0</code>.</li><li>Neither pipe sets <strong><code>USBD_START_ISO_TRANSFER_ASAP</code> (<code>0x00000004</code>)</strong>, nor queries <code>USBD_QueryBusTime</code> for a valid future <code>StartFrame</code>.</li><li>Early Windows XP SP1 <code>usbehci.sys</code> paired with NEC <code>uPD720100</code> silently forgave <code>StartFrame = 0</code> without <code>ASAP</code>; stricter EHCI stacks and modern Windows <code>USBXHCI.SYS</code> reject the URB immediately with <code>USBD_STATUS_BAD_START_FRAME</code> (<code>0xC000000A</code>).</li><li><em>Smoking gun</em>: Waldorf&#x27;s firmware upload handler (<code>IOCTL 0x80002024</code>) <strong>did</strong> pass <code>TransferFlags = 4</code> (<code>USBD_START_ISO_TRANSFER_ASAP</code>), confirming the omission in <code>isostream.c</code> was an accidental oversight.</li></ul></li></ol>
+<ol><li><strong>Hardcoded 32-Bit Kernel-to-User Pointer Mapping (<code>x64</code> / <code>WOW64</code> Blocker)</strong>:<ul><li>IOCTLs <code>0x80002008</code> and <code>0x80002018</code> call <code>MmMapLockedPagesSpecifyCache(Mdl, UserMode, MmCached, NULL, FALSE, NormalPagePriority)</code> and explicitly enforce <code>OutputBufferLength == 4</code> (<code>cmp outLen, 4</code>), copying a 32-bit <code>PVOID</code> into <code>AssociatedIrp.SystemBuffer</code>. This cannot work in 64-bit kernels or across WOW64.</li></ul></li></ol>
+<h3 id="32-legacy-afb16usbsys-ioctl-reference">3.2 Legacy <code>AFB16usb.sys</code> IOCTL Reference<a class="h-anchor" href="#32-legacy-afb16usbsys-ioctl-reference" aria-label="Link to section">#</a></h3>
+<p>All legacy IOCTLs use <code>DEVICE_TYPE = 0x8000</code>, <code>METHOD_BUFFERED</code> on device interface <code>{8C060166-C600-455E-AA05-6F6019BB58DA}</code> (INF class <code>{8368B959-321B-49C0-87FC-223182D706C4}</code>, <code>AFB16device</code>):</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">IOCTL Code</th><th style="text-align:left">Function</th><th style="text-align:left">Input / Output</th><th style="text-align:left">Internal Behavior in <code>AFB16usb.sys</code></th></tr></thead><tbody><tr><td style="text-align:left"><code>0x80002000</code></td><td style="text-align:left">Query Driver Version</td><td style="text-align:left">Out: ASCII string</td><td style="text-align:left">Copies <code>&quot;1.0&quot;</code></td></tr><tr><td style="text-align:left"><code>0x80002004</code></td><td style="text-align:left">Start Isoch Stream</td><td style="text-align:left">None</td><td style="text-align:left">Allocates <code>0x1860D0</code> NonPagedPool (<code>&#x27;AFBX&#x27;</code>), primes dual 32 ms Isoch URBs</td></tr><tr><td style="text-align:left"><code>0x80002008</code></td><td style="text-align:left">Map DMA Buffer</td><td style="text-align:left">Out: <code>4</code> B (<code>void*</code>)</td><td style="text-align:left">Maps <code>0x1860D0</code> kernel DMA pool into calling 32-bit process</td></tr><tr><td style="text-align:left"><code>0x8000200C</code></td><td style="text-align:left">Get Firmware Version</td><td style="text-align:left">Out: <code>&lt;= 64</code> B ASCII</td><td style="text-align:left">Reads USB String Descriptor <code>4</code></td></tr><tr><td style="text-align:left"><code>0x80002010</code></td><td style="text-align:left">Unmap DMA Buffer</td><td style="text-align:left">In: <code>4</code> B (<code>void*</code>)</td><td style="text-align:left">Calls <code>MmUnmapLockedPages</code></td></tr><tr><td style="text-align:left"><code>0x80002014</code></td><td style="text-align:left">Stop Isoch Stream</td><td style="text-align:left">None</td><td style="text-align:left">Cancels active Isoch IRPs and frees <code>&#x27;AFBX&#x27;</code> pool</td></tr><tr><td style="text-align:left"><code>0x80002018</code></td><td style="text-align:left">Start &amp; Map Stream</td><td style="text-align:left">Out: <code>4</code> B (<code>void*</code>)</td><td style="text-align:left">Combined <code>0x80002004</code> + <code>0x80002008</code> (primary call used by 2003 <code>afb16.dll</code>)</td></tr><tr><td style="text-align:left"><code>0x80002020</code></td><td style="text-align:left">Reset / Re-init Stream</td><td style="text-align:left">None</td><td style="text-align:left">Stops and restarts Isoch URBs</td></tr><tr><td style="text-align:left"><code>0x80002024</code></td><td style="text-align:left">Upload <code>.afb</code> Firmware</td><td style="text-align:left">In: <code>&lt;= 16,384</code> B</td><td style="text-align:left">Stops stream, sends firmware over Pipe 0 with <code>USBD_START_ISO_TRANSFER_ASAP</code> (<code>4</code>)</td></tr></tbody></table></div>
+</section>
+<section class="wiki-section" id="4-usb-descriptors-byte-exact-isochronous-wire-protocol" data-title="4. USB Descriptors &amp; Byte-Exact Isochronous Wire Protocol">
+<h2>4. USB Descriptors &amp; Byte-Exact Isochronous Wire Protocol<a class="h-anchor" href="#4-usb-descriptors-byte-exact-isochronous-wire-protocol" aria-label="Link to section">#</a></h2>
+<h3 id="41-usb-identifiers-endpoint-topology">4.1 USB Identifiers &amp; Endpoint Topology<a class="h-anchor" href="#41-usb-identifiers-endpoint-topology" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Parameter</th><th style="text-align:left">Value</th><th style="text-align:left">Notes</th></tr></thead><tbody><tr><td style="text-align:left"><strong>USB Speed</strong></td><td style="text-align:left">USB 2.0 High-Speed (<code>480 Mbps</code>)</td><td style="text-align:left"><code>125 µs</code> microframes (<code>8</code> microframes per <code>1 ms</code> USB frame)</td></tr><tr><td style="text-align:left"><strong>Vendor ID / Product ID</strong></td><td style="text-align:left"><code>VID_12E6</code> / <code>PID_0012</code></td><td style="text-align:left">Hardware ID: <code>USB\VID_12E6&amp;PID_0012</code></td></tr><tr><td style="text-align:left"><strong>Device Interface GUID</strong></td><td style="text-align:left"><code>{8C060166-C600-455E-AA05-6F6019BB58DA}</code></td><td style="text-align:left">Shared by original <code>AFB16usb.sys</code> and <code>AFB16_WinUSB_x64.inf</code></td></tr><tr><td style="text-align:left"><strong>String Descriptor 3</strong></td><td style="text-align:left">16-char ASCII Serial Number</td><td style="text-align:left">e.g. <code>&quot;A000000000000000&quot;</code></td></tr><tr><td style="text-align:left"><strong>String Descriptor 4</strong></td><td style="text-align:left">ASCII Firmware Version</td><td style="text-align:left">e.g. <code>&quot;0.2&quot;</code></td></tr><tr><td style="text-align:left"><strong>Pipe 0 (Isoch OUT)</strong></td><td style="text-align:left"><code>1,580</code> (<code>0x62C</code>) bytes / <code>1 ms</code></td><td style="text-align:left">8 microframes/ms (<code>50,560</code> B per 32 ms legacy URB; <code>12,640</code> B per 8 ms WinUSB URB)</td></tr><tr><td style="text-align:left"><strong>Pipe 1 (Isoch IN)</strong></td><td style="text-align:left"><code>1,536</code> (<code>0x600</code>) bytes / <code>1 ms</code></td><td style="text-align:left"><code>8</code> microframes × <code>192</code> (<code>0xC0</code>) B <code>wMaxPacketSize</code> (<code>49,152</code> B / 32 ms; <code>12,288</code> B / 8 ms)</td></tr></tbody></table></div>
+<h3 id="42-isochronous-out-frame-1580-bytes-0x62c-every-1-ms">4.2 Isochronous OUT Frame (<code>1,580</code> bytes = <code>0x62C</code> every <code>1 ms</code>)<a class="h-anchor" href="#42-isochronous-out-frame-1580-bytes-0x62c-every-1-ms" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Frame Offset</th><th style="text-align:center">Size</th><th style="text-align:center">Type</th><th style="text-align:left">Value / Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>+0x000</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Sync Word</strong>: <code>0xAFB0 \| (frameIdx &amp; 7)</code> (<code>0xAFB0 .. 0xAFB7</code>)</td></tr><tr><td style="text-align:left"><code>+0x002</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Frame Sample Count</strong>: <code>44</code> (<code>0x002C</code>) or <code>45</code> (<code>0x002D</code>) samples</td></tr><tr><td style="text-align:left"><code>+0x004</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Filter Slope Mask</strong>: Bit <code>ch = 0</code> &rarr; <strong>24 dB/oct</strong>, Bit <code>ch = 1</code> &rarr; <strong>12 dB/oct</strong></td></tr><tr><td style="text-align:left"><code>+0x006</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Reserved</strong>: <code>0x0000</code></td></tr><tr><td style="text-align:left"><code>+0x008</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Control Mode</strong>: <code>0x0000</code> normal, <code>0x0001</code> tune/self-osc, <code>0x0003</code> cal triangle, <code>0x0007</code> latch trimpots</td></tr><tr><td style="text-align:left"><code>+0x00A .. +0x629</code></td><td style="text-align:center"><code>1,568</code></td><td style="text-align:center"><code>16 × 98 B</code></td><td style="text-align:left"><strong>16 Channel Sub-Blocks</strong> (<code>ch = 0..15</code>, stride <code>0x62</code> = <code>98</code> bytes)</td></tr><tr><td style="text-align:left"><code>+0x62A</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>End-of-Frame Trailer</strong>: <code>0xDEAD</code></td></tr></tbody></table></div>
+<h4 id="per-channel-out-sub-block-98-bytes-0x62-at-frame-0x00a-ch-0x62">Per-Channel OUT Sub-Block (<code>98</code> bytes = <code>0x62</code> at <code>frame + 0x00A + ch * 0x62</code>)<a class="h-anchor" href="#per-channel-out-sub-block-98-bytes-0x62-at-frame-0x00a-ch-0x62" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Sub-Offset</th><th style="text-align:center">Size</th><th style="text-align:center">Type</th><th style="text-align:left">Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>+0x00</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Channel Tag</strong>: <code>0xDA00 + ch</code> (<code>0xDA00 .. 0xDA0F</code>, <code>&quot;DA&quot;</code> = DAC)</td></tr><tr><td style="text-align:left"><code>+0x02</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Cutoff CV DAC</strong>: <code>0x0000 .. 0xFFFF</code> (<code>0xF000</code> during trimpot cal)</td></tr><tr><td style="text-align:left"><code>+0x04</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Resonance CV DAC</strong>: <code>0x0000 .. 0xFFFF</code> (<code>0x0000</code> during cal, <code>0xF000</code> during self-osc tuning)</td></tr><tr><td style="text-align:left"><code>+0x06</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Overdrive VCA DAC</strong>: <code>0x0000 .. 0xFFFF</code> (<code>~0x25E3</code> unity, <code>0x3000</code> tune, <code>0xFCAC</code> <code>+54 dB</code> max; calibration uses triangle <code>(tri &lt;&lt; 12) + 0x2600</code> where <code>tri = frameIdx &amp; 7</code> mirrored by bit 3)</td></tr><tr><td style="text-align:left"><code>+0x08 .. +0x61</code></td><td style="text-align:center"><code>90</code></td><td style="text-align:center"><code>int16_t[45]</code></td><td style="text-align:left"><strong>44 or 45 signed 16-bit PCM DAC samples</strong> (slot <code>[44]</code> zeroed when <code>numSamples == 44</code>). <em>Special</em>: When <code>(ControlMode &amp; 6) == 6</code>, <strong>Ch0 PCM (<code>frame + 0x012 .. +0x039</code>)</strong> carries the <code>20 × uint16_t</code> packed serial trimpot words!</td></tr></tbody></table></div>
+<h3 id="43-isochronous-in-frame-1536-bytes-0x600-every-1-ms">4.3 Isochronous IN Frame (<code>1,536</code> bytes = <code>0x600</code> every <code>1 ms</code>)<a class="h-anchor" href="#43-isochronous-in-frame-1536-bytes-0x600-every-1-ms" aria-label="Link to section">#</a></h3>
+<p>Consists of <strong>16 contiguous <code>96</code>-byte (<code>0x60</code>) ADC Channel Sub-Blocks</strong> (<code>frame + ch * 0x60</code>):</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Sub-Offset</th><th style="text-align:center">Size</th><th style="text-align:center">Type</th><th style="text-align:left">Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>+0x00</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Channel Sync</strong>: <code>0xAD00 \| ch</code> or <code>0xAC00 \| ch</code> (validated via <code>(hdr &amp; 0xFE00) == 0xAC00</code>, channel = <code>hdr &amp; 0x0F</code>)</td></tr><tr><td style="text-align:left"><code>+0x02</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Telemetry Word</strong>: On <code>ch == 1</code> (<code>frame + 0x062</code>) when <code>(ch1Hdr &amp; 0x7F0F) == 0x2D03</code> (e.g. <code>0xAD03</code>), reports live hardware FIFO fill level</td></tr><tr><td style="text-align:left"><code>+0x04</code></td><td style="text-align:center"><code>2</code></td><td style="text-align:center"><code>uint16_t</code></td><td style="text-align:left"><strong>Valid ADC Sample Count</strong>: <code>44</code> (<code>0x002C</code>) or <code>45</code> (<code>0x002D</code>)</td></tr><tr><td style="text-align:left"><code>+0x06 .. +0x5F</code></td><td style="text-align:center"><code>90</code></td><td style="text-align:center"><code>int16_t[45]</code></td><td style="text-align:left"><strong>44 or 45 signed 16-bit PCM ADC samples</strong> returned from analog filter <code>ch</code></td></tr></tbody></table></div>
+<h3 id="44-closed-loop-441-khz-fifo-phase-locked-loop-pll">4.4 Closed-Loop 44.1 kHz FIFO Phase-Locked Loop (PLL)<a class="h-anchor" href="#44-closed-loop-441-khz-fifo-phase-locked-loop-pll" aria-label="Link to section">#</a></h3>
+<p>Because <code>44,100 Hz / 1,000 frames/s = 44.1 samples/ms</code>, the host emits nine <code>44</code>-sample frames and one <code>45</code>-sample frame per <code>10 ms</code> using integer accumulator <code>fifoAcc</code> (nominal <code>900</code> = <code>0x384</code>):</p>
+<ul><li><strong>Every <code>1 ms</code> OUT frame</strong>:<ul><li>If <code>fifoAcc &gt; 900</code>: <code>fifoAcc -= 9</code>, emit <code>45</code> samples (<code>0x002D</code>).</li><li>Else (<code>fifoAcc &lt;= 900</code>): <code>fifoAcc += 1</code>, emit <code>44</code> samples (<code>0x002C</code>).</li></ul></li><li><strong>Every <code>256</code> IN frames (<code>256 ms</code>, <code>(frameIdx &amp; 0xFF) == 0</code>)</strong> (<code>AFB16usb.sys</code> <code>0x1147e..0x114c1</code>):<ul><li>Check <code>ch1Hdr = *(uint16_t *)(inFrame + 0x060)</code>. If <code>(ch1Hdr &amp; 0x7F0F) == 0x2D03</code>:</li><li>Read <code>hwFifo = *(uint16_t *)(inFrame + 0x062)</code>, scale by <code>1.25</code> (<code>hwFifo + (hwFifo &gt;&gt; 2)</code>), clamp to <code>[0x344, 0x3DE]</code> (<code>[836, 990]</code>), and assign <code>fifoAcc = hwFifo</code>.</li><li>This locks the host streaming rate to the AFB16&#x27;s physical crystal oscillator without underruns or clock drift.</li></ul></li></ul>
+</section>
+<section class="wiki-section" id="5-analog-calibration-trimpot-bit-packing-7-point-tuning-math" data-title="5. Analog Calibration, Trimpot Bit-Packing &amp; 7-Point Tuning Math">
+<h2>5. Analog Calibration, Trimpot Bit-Packing &amp; 7-Point Tuning Math<a class="h-anchor" href="#5-analog-calibration-trimpot-bit-packing-7-point-tuning-math" aria-label="Link to section">#</a></h2>
+<h3 id="51-parameter-to-dac-transfer-curves-binary-verified">5.1 Parameter-to-DAC Transfer Curves (Binary-Verified)<a class="h-anchor" href="#51-parameter-to-dac-transfer-curves-binary-verified" aria-label="Link to section">#</a></h3>
+<ol><li><strong>Hz to Linear MIDI Semitones</strong> (<code>AFB_CUTOFF_HZ</code> mode, <code>afb16.dll</code>): <em>(Note: <span class='math-inline'>12 / ln 2 &asymp; 17.31234049</span>, and <span class='math-inline'>1 / 8.1757989 &asymp; 0.12231221</span> where MIDI note <code>0</code> = <code>8.1758 Hz</code>.)</em><div class="math-block"><span class='math-txt'>pitch</span> = 17.31234 &middot; ln(0.12231221 &middot; max(f<sub><span class='math-txt'>Hz</span></sub>, 8.1758))</div></li></ol>
+<ol><li><strong>Pitch to 16-Bit Cutoff CV DAC</strong> (<code>12</code>-point piecewise-linear table spaced by <code>16</code> semitones): Linearly interpolated between <code>cutoffDac[idx]</code> and <code>cutoffDac[idx + 1]</code>.<div class="math-block"><span class='math-txt'>pos</span> = <span class='math-frac'><span class='num'><span class='math-txt'>pitch</span> - 21.0</span><span class='den'>16.0</span></span> + 2.0 \quad <span class='math-txt'>(clamped to </span> [0, 11]<span class='math-txt'>)</span></div></li></ol>
+<ol><li><strong>Resonance (<code>0.0 .. 1.0</code>) to 16-Bit Resonance CV DAC</strong> (two-slope breakpoint at <code>0.893</code>):<div class="math-block"><span class='math-txt'>DAC</span><sub><span class='math-txt'>res</span></sub>(r) = <span class='math-brace'>{</span><table class='math-cases'><tr><td><span class='math-frac'><span class='num'>r</span><span class='den'>0.893</span></span></td><td class='case-cond'>middot; 0.78</td></tr><tr><td>(0.78 + <span class='math-frac'><span class='num'>r - 0.893</span><span class='den'>0.107</span></span></td><td class='case-cond'>middot; 0.22)</td></tr></table></div></li></ol>
+<ol><li><strong>Drive (<code>0.0 .. 1.0</code>) to 16-Bit Overdrive VCA DAC</strong> (quartic <code>0 .. +54 dB</code> curve):<div class="math-block"><span class='math-txt'>DAC</span><sub><span class='math-txt'>VCA</span></sub>(d) = (d<sup>4</sup> &middot; 0.84 + 0.148) &middot; 65536</div><ul><li><code>d = 0.0</code> &rarr; <code>0x25E3</code> (<code>9,699</code>) = unity VCA gain (<code>0 dB</code>).</li><li><code>d = 1.0</code> &rarr; <code>0xFCAC</code> (<code>64,684</code>) = <code>+54 dB</code> (~<code>50,000%</code>) analog VCA overdrive.</li></ul></li></ol>
+<ol><li><strong>Cutoff Glide (<code>0.0 .. 0.99</code>)</strong>: Per-millisecond 1-pole exponential smoother: <span class='math-inline'><span class='math-txt'>coeff</span> = <span class='math-txt'>clamp</span>(1.0 - <span class='math-txt'>cutoffGlide</span>, 0.01, 1.0)</span>, updated as <code>currentPitch += (targetPitch - currentPitch) * coeff</code>.</li></ol>
+<h3 id="52-32-trimpot-10-bit-serial-dac-bit-packing-afb16dll-0x10005cd0-0x10005e80">5.2 32-Trimpot 10-Bit Serial DAC Bit-Packing (<code>afb16.dll</code> <code>0x10005cd0</code> &amp; <code>0x10005e80</code>)<a class="h-anchor" href="#52-32-trimpot-10-bit-serial-dac-bit-packing-afb16dll-0x10005cd0-0x10005e80" aria-label="Link to section">#</a></h3>
+<p>Each of the 16 filters has two 8-bit serial trimpots (<code>trimPotA</code> at <code>AFBFilterAdjust +0x1C</code>, <code>trimPotB</code> at <code>+0x1D</code>, factory default <code>0x80 = 128</code>). They map into <strong>4 serial DAC banks of 8 channels</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Bank</th><th style="text-align:left">Channels Mapped</th></tr></thead><tbody><tr><td style="text-align:center"><strong>Bank 0</strong></td><td style="text-align:left">Even filters (<code>0, 2, 4, 6, 8, 10, 12, 14</code>) &rarr; <code>trimPotB</code></td></tr><tr><td style="text-align:center"><strong>Bank 1</strong></td><td style="text-align:left">Even filters (<code>0, 2, 4, 6, 8, 10, 12, 14</code>) &rarr; <code>trimPotA</code></td></tr><tr><td style="text-align:center"><strong>Bank 2</strong></td><td style="text-align:left">Odd filters (<code>1, 3, 5, 7, 9, 11, 13, 15</code>) &rarr; <code>trimPotB</code></td></tr><tr><td style="text-align:center"><strong>Bank 3</strong></td><td style="text-align:left">Odd filters (<code>1, 3, 5, 7, 9, 11, 13, 15</code>) &rarr; <code>trimPotA</code></td></tr></tbody></table></div>
+<p>Each channel forms a 10-bit word <span class='math-inline'>w<sub>k</sub> = ((<span class='math-txt'>bank</span>  &amp; 3) &lt;&lt; 8) | <span class='math-txt'>val</span><sub>k</sub></span> for <span class='math-inline'>k = 0 &hellip; 7</span>. The 80 bits pack MSB-first into <strong>five <code>uint16_t</code> words per bank</strong> (<code>20</code> words = <code>40</code> bytes total, transmitted in OUT <code>frame + 0x012</code> when <code>ControlMode</code> has bits <code>0x06</code> set):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">C</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code>out5[0] = (uint16_t)(((w7 &lt;&lt; 14) | (w6 &lt;&lt; 4)) &gt;&gt; 8);
+out5[1] = (uint16_t)(((w6 &lt;&lt; 20) | (w5 &lt;&lt; 10) | w4) &gt;&gt; 8);
+out5[2] = (uint16_t)(((w4 &lt;&lt; 16) | (w3 &lt;&lt; 6)) &gt;&gt; 8);
+out5[3] = (uint16_t)(((w3 &lt;&lt; 22) | (w2 &lt;&lt; 12) | (w1 &lt;&lt; 2)) &gt;&gt; 8);
+out5[4] = (uint16_t)(((w1 &lt;&lt; 18) | (w0 &lt;&lt; 8)) &gt;&gt; 8);</code></pre></div>
+<h3 id="53-7-point-self-oscillation-tuning-12-point-calibration-table">5.3 7-Point Self-Oscillation Tuning &amp; 12-Point Calibration Table<a class="h-anchor" href="#53-7-point-self-oscillation-tuning-12-point-calibration-table" aria-label="Link to section">#</a></h3>
+<p><code>AFB_TuneFilters()</code> sets <code>ControlMode = 0x0001</code> (<code>Resonance DAC = 0xF000</code>, <code>Drive DAC = 0x3000</code>, zero audio input), turning all 16 filters into pure sine oscillators. Measuring zero-crossing periods on the 44.1 kHz ADC return streams, the runtime binary-searches <code>cutoffDac[2..8]</code> at <strong>7 frequencies spaced by 16 semitones</strong> (1 octave + major third) and linearly extrapolates <code>cutoffDac[0..1]</code> and <code>cutoffDac[9..11]</code>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">Table Index</th><th style="text-align:center">MIDI Note</th><th style="text-align:center">Target Frequency</th><th style="text-align:center">Factory Default DAC</th><th style="text-align:center">Decimal</th></tr></thead><tbody><tr><td style="text-align:center"><code>cutoffDac[0]</code></td><td style="text-align:center"><code>-11</code></td><td style="text-align:center">Extrapolated sub-audio</td><td style="text-align:center"><code>0x0000</code></td><td style="text-align:center"><code>0</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[1]</code></td><td style="text-align:center"><code>5</code></td><td style="text-align:center">Extrapolated sub-audio</td><td style="text-align:center"><code>0x0000</code></td><td style="text-align:center"><code>0</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[2]</code></td><td style="text-align:center"><code>21</code> (A0)</td><td style="text-align:center"><code>27.50 Hz</code></td><td style="text-align:center"><code>0x1128</code></td><td style="text-align:center"><code>4,392</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[3]</code></td><td style="text-align:center"><code>37</code> (C#2)</td><td style="text-align:center"><code>69.30 Hz</code></td><td style="text-align:center"><code>0x25A2</code></td><td style="text-align:center"><code>9,634</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[4]</code></td><td style="text-align:center"><code>53</code> (F3)</td><td style="text-align:center"><code>174.61 Hz</code></td><td style="text-align:center"><code>0x3A1C</code></td><td style="text-align:center"><code>14,876</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[5]</code></td><td style="text-align:center"><code>69</code> (A4)</td><td style="text-align:center"><code>440.00 Hz</code></td><td style="text-align:center"><code>0x4E96</code></td><td style="text-align:center"><code>20,118</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[6]</code></td><td style="text-align:center"><code>85</code> (C#6)</td><td style="text-align:center"><code>1,108.73 Hz</code></td><td style="text-align:center"><code>0x6310</code></td><td style="text-align:center"><code>25,360</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[7]</code></td><td style="text-align:center"><code>101</code> (F7)</td><td style="text-align:center"><code>2,793.83 Hz</code></td><td style="text-align:center"><code>0x778A</code></td><td style="text-align:center"><code>30,602</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[8]</code></td><td style="text-align:center"><code>117</code> (A8)</td><td style="text-align:center"><code>7,040.00 Hz</code></td><td style="text-align:center"><code>0x8C04</code></td><td style="text-align:center"><code>35,844</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[9]</code></td><td style="text-align:center"><code>133</code></td><td style="text-align:center">Extrapolated ultrasonic</td><td style="text-align:center"><code>0xA07E</code></td><td style="text-align:center"><code>41,086</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[10]</code></td><td style="text-align:center"><code>149</code></td><td style="text-align:center">Extrapolated ultrasonic</td><td style="text-align:center"><code>0xB4F8</code></td><td style="text-align:center"><code>46,328</code></td></tr><tr><td style="text-align:center"><code>cutoffDac[11]</code></td><td style="text-align:center"><code>165</code></td><td style="text-align:center">Extrapolated ultrasonic</td><td style="text-align:center"><code>0xC972</code></td><td style="text-align:center"><code>51,570</code></td></tr></tbody></table></div>
+<p><em>(Factory spacing is a uniform <code>+0x147A</code> = <code>5,242</code> DAC counts per 16 semitones <span class='math-inline'>&asymp; 327.625</span> counts/semitone.)</em></p>
+<p>Calibration constants persist in Windows Registry under <strong><code>HKLM\Software\Waldorf\AFB16</code></strong> (with automatic fallback to <strong><code>HKCU\Software\Waldorf\AFB16</code></strong> in WinUSB v2.0 for non-admin users):</p>
+<ul><li><code>REG_DWORD</code>: <code>Version</code> (1), <code>LastTuneTime</code> (<code>time_t</code>), <code>Latency</code> (<code>0x40</code> = 64 &rarr; 32 ms), <code>LookAhead</code> (1), <code>Debug</code> (0)</li><li><code>REG_BINARY</code> (64 bytes each): <code>Filter1</code> .. <code>Filter16</code> (<code>AFBFilterAdjust</code>)</li></ul>
+</section>
+<section class="wiki-section" id="6-firmware-format-afb-stefan-stenzels-0x16111964-easter-eggs" data-title="6. Firmware Format (`.afb`) &amp; Stefan Stenzel&#x27;s `0x16111964` Easter Eggs">
+<h2>6. Firmware Format (<code>.afb</code>) &amp; Stefan Stenzel&#x27;s <code>0x16111964</code> Easter Eggs<a class="h-anchor" href="#6-firmware-format-afb-stefan-stenzels-0x16111964-easter-eggs" aria-label="Link to section">#</a></h2>
+<p>Lead engineer <strong>Stefan Stenzel</strong> encoded his birthday (<strong>16 November 1964</strong>) across two distinct mechanisms in the original 2003 <code>afb16.dll</code>:</p>
+<ol><li><strong>Private Control Panel API Gate (<code>AFBInit(0x16111964)</code>)</strong>:<ul><li>Calling <code>AFBInit(0)</code> binds only the 17 public VST SDK functions.</li><li>Passing <code>AFB_INTERNAL_MAGIC</code> (<code>0x16111964</code>) unlocks exports <code>18..28</code> (<code>AFB_getConst</code> through <code>AFB_GetTuneAudio</code>) used by <code>afb16.cpl</code>.</li></ul></li><li><strong><code>.afb</code> Firmware Image &amp; Serial Stamping (<code>afb16.dll</code> <code>0x10003f57..0x10004222</code>)</strong>:<ul><li><code>.afb</code> firmware binaries are up to <code>16,384</code> bytes (<code>8,192</code> little-endian <code>uint16_t</code> words), where <code>word[2]</code> stores the payload word count <span class='math-inline'>N</span>.</li><li>When <code>HKLM\Software\Waldorf\AFB16\Debug</code> has bit <code>2</code> (<code>0x04</code>) enabled, <code>AFB_UploadFirmware()</code> opens Win32 resource dialog <code>101</code> prompting for the 16-character unit serial number (e.g. <code>&quot;A000000000000000&quot;</code>).</li><li>It writes magic word <strong><code>0x1964</code></strong> followed by the 16 ASCII serial bytes at word offset <span class='math-inline'>N - 18</span>, then adjusts the checksum word so the 16-bit MMX word-sum of the entire firmware image equals <strong><code>0x1611</code></strong> (<code>16.11</code> + <code>1964</code>).</li><li>Legacy <code>AFB16usb.sys</code> transmits the image over Isochronous OUT Pipe 0 via <code>IOCTL 0x80002024</code> with <code>USBD_START_ISO_TRANSFER_ASAP</code>.</li></ul></li></ol>
+<p><em>(As a homage, KUPFER also embeds <code>0x16111964</code> in its VST3 Processor Class ID <code>CID_KupferProcessor</code> and its Xorshift32 RNG seed.)</em></p>
+</section>
+<section class="wiki-section" id="7-memory-maps-2003-afbmem-afbx-vs-modern-winusb-v2-shared-state" data-title="7. Memory Maps: 2003 `&quot;afbmem&quot;` / `&#x27;AFBX&#x27;` vs. Modern WinUSB v2 Shared State">
+<h2>7. Memory Maps: 2003 <code>&quot;afbmem&quot;</code> / <code>&#x27;AFBX&#x27;</code> vs. Modern WinUSB v2 Shared State<a class="h-anchor" href="#7-memory-maps-2003-afbmem-afbx-vs-modern-winusb-v2-shared-state" aria-label="Link to section">#</a></h2>
+<h3 id="71-original-2003-afbmem-shared-section-0x183ea8-1588904-bytes">7.1 Original 2003 <code>&quot;afbmem&quot;</code> Shared Section (<code>0x183EA8</code> = <code>1,588,904</code> bytes)<a class="h-anchor" href="#71-original-2003-afbmem-shared-section-0x183ea8-1588904-bytes" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Offset Range</th><th style="text-align:center">Size</th><th style="text-align:left">Contents</th></tr></thead><tbody><tr><td style="text-align:left"><code>+0x000000 .. +0x041A3F</code></td><td style="text-align:center"><code>16 × 0x41A4</code></td><td style="text-align:left">Active <code>FilterSlot[0..15]</code> (resampler delay lines, 512-entry <code>AFBParamEvent</code> queue, 12-point float DAC table at <code>+0x4150..+0x417F</code>)</td></tr><tr><td style="text-align:left"><code>+0x041A40 .. +0x08347F</code></td><td style="text-align:center"><code>16 × 0x41A4</code></td><td style="text-align:left">Shadow <code>StolenFadeoutFilter[0..15]</code> structs for click-free voice stealing</td></tr><tr><td style="text-align:left"><code>+0x083480 .. +0x1839FF</code></td><td style="text-align:center"><code>16 × 0x10058</code></td><td style="text-align:left"><code>ClientSlot[0..15]</code> (<code>sampleRate</code>, <code>blockSize</code>, client scratch buffers)</td></tr><tr><td style="text-align:left"><code>+0x183A44</code></td><td style="text-align:center"><code>4</code> B</td><td style="text-align:left">Next filter sequence counter (<code>0x1AFB0000</code>)</td></tr><tr><td style="text-align:left"><code>+0x183A4C</code></td><td style="text-align:center"><code>4</code> B</td><td style="text-align:left">Attached <code>processCount</code></td></tr><tr><td style="text-align:left"><code>+0x183A50</code></td><td style="text-align:center"><code>4</code> B</td><td style="text-align:left"><code>driverStreamActive</code> flag</td></tr><tr><td style="text-align:left"><code>+0x183A58</code></td><td style="text-align:center"><code>24</code> B</td><td style="text-align:left">Cross-thread <code>CRITICAL_SECTION</code></td></tr><tr><td style="text-align:left"><code>+0x183A80</code></td><td style="text-align:center"><code>4</code> B</td><td style="text-align:left"><code>blocking</code> flag (<code>AFBSetBlocking</code> / <code>AFBGetBlocking</code>)</td></tr><tr><td style="text-align:left"><code>+0x183A84 .. +0x183EA3</code></td><td style="text-align:center"><code>0x420</code></td><td style="text-align:left">Live <code>AFBConst</code> (<code>1,056</code> bytes; <code>filter[0]</code> at <code>+0x183AA4</code>)</td></tr></tbody></table></div>
+<h3 id="72-original-2003-afbx-kernel-dma-buffer-0x1860d0-1597648-bytes">7.2 Original 2003 <code>&#x27;AFBX&#x27;</code> Kernel DMA Buffer (<code>0x1860D0</code> = <code>1,597,648</code> bytes)<a class="h-anchor" href="#72-original-2003-afbx-kernel-dma-buffer-0x1860d0-1597648-bytes" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Offset Range</th><th style="text-align:center">Size</th><th style="text-align:left">Contents</th></tr></thead><tbody><tr><td style="text-align:left"><code>+0x000008 .. +0x0C5807</code></td><td style="text-align:center"><code>808,960</code> B</td><td style="text-align:left"><code>512 × 0x62C</code> (<code>1,580</code> B) Isochronous OUT ringbuffer</td></tr><tr><td style="text-align:left"><code>+0x0C5808 .. +0x185807</code></td><td style="text-align:center"><code>786,432</code> B</td><td style="text-align:left"><code>512 × 0x600</code> (<code>1,536</code> B) Isochronous IN ringbuffer</td></tr><tr><td style="text-align:left"><code>+0x185E08</code> / <code>+0x185E0C</code></td><td style="text-align:center"><code>4</code> + <code>4</code> B</td><td style="text-align:left">Kernel URB OUT / IN frame ring indices (<code>0..511</code>, stepping <code>+32</code> per URB)</td></tr><tr><td style="text-align:left"><code>+0x185E24</code></td><td style="text-align:center"><code>4</code> B</td><td style="text-align:left">Hardware <code>controlMode</code> flags (<code>bit 0</code> tune, <code>bit 1</code> calibrate, <code>bit 2</code> latch trimpots)</td></tr><tr><td style="text-align:left"><code>+0x185E30</code></td><td style="text-align:center"><code>4</code> B</td><td style="text-align:left">Closed-loop 44.1 kHz <code>fifoAcc</code> (<code>900</code> nominal)</td></tr><tr><td style="text-align:left"><code>+0x185E64 .. +0x185FE3</code></td><td style="text-align:center"><code>16 × 0x18</code></td><td style="text-align:left">Live hardware channel status/CV blocks</td></tr><tr><td style="text-align:left"><code>+0x185FE4 .. +0x18600B</code></td><td style="text-align:center"><code>40</code> B</td><td style="text-align:left"><code>20 × uint16_t</code> bit-packed 10-bit serial trimpot words</td></tr><tr><td style="text-align:left"><code>+0x18600C</code></td><td style="text-align:center"><code>2</code> B</td><td style="text-align:left"><code>uint16_t</code> 16-bit <code>filterTypeMask</code> (<code>24 dB</code> vs <code>12 dB</code>)</td></tr></tbody></table></div>
+<h3 id="73-modern-cross-bitness-shared-state-localwaldorfafb16_winusb_v2">7.3 Modern Cross-Bitness Shared State (<code>Local\WaldorfAFB16_WinUSB_v2</code>)<a class="h-anchor" href="#73-modern-cross-bitness-shared-state-localwaldorfafb16_winusb_v2" aria-label="Link to section">#</a></h3>
+<p>Designed with <code>#pragma pack(push, 8)</code>, <strong>explicit fixed-width integer types</strong>, and <strong>zero raw pointers</strong> so <code>x64\afb16.dll</code> and <code>x86\afb16.dll</code> map the identical binary struct simultaneously across 64-bit DAWs, 32-bit VST bridges, and <code>afb16.cpl</code>:</p>
+<ul><li><strong>Named Objects</strong>: File mapping <code>Local\WaldorfAFB16_WinUSB_v2</code>, mutex <code>Local\WaldorfAFB16_Mutex_v2</code>, magic <code>0xAFB16002</code>.</li><li><strong>Leader Election for USB Pump</strong>: Each attached process runs <code>afb_winusb_pump_thread</code> (<code>THREAD_PRIORITY_TIME_CRITICAL</code>). If another process holds <code>pumpOwnerPid</code> with a fresh <code>pumpHeartbeatMs</code> (<code>&lt; 1500 ms</code>), secondary processes stay passive and share the active process&#x27;s USB Isochronous pipe. If the owner exits or crashes, another process automatically promotes itself within 1.5 s.</li><li><strong>Per-Channel Audio Ringbuffers</strong>: <code>32,768</code>-sample (<code>AFB_PCM_RING_SAMPLES</code>) float TX/RX rings per filter channel at 44.1 kHz.</li></ul>
+</section>
+<section class="wiki-section" id="8-modern-windows-1011-x64-x86-winusb-runtime-driver_x64" data-title="8. Modern Windows 10/11 x64 &amp; x86 WinUSB Runtime (`driver_x64/`)">
+<h2>8. Modern Windows 10/11 x64 &amp; x86 WinUSB Runtime (<code>driver_x64/</code>)<a class="h-anchor" href="#8-modern-windows-1011-x64-x86-winusb-runtime-driver_x64" aria-label="Link to section">#</a></h2>
+<p>Replaces both <code>AFB16usb.sys</code> and 2003 <code>afb16.dll</code> using Microsoft&#x27;s <strong>WHQL-signed inbox <code>winusb.sys</code></strong> kernel stack—no custom ring-0 <code>.sys</code> code and no need to disable Secure Boot when paired with Zadig.</p>
+<h3 id="81-key-components">8.1 Key Components<a class="h-anchor" href="#81-key-components" aria-label="Link to section">#</a></h3>
+<ul><li><a href="../driver_x64/AFB16_WinUSB_x64.inf"> PH0 </a>: Binds <code>USB\VID_12E6&amp;PID_0012</code> on <code>NTamd64</code>, <code>NTarm64</code>, and <code>NTx86</code> to inbox <code>winusb.inf</code>, registers canonical GUID <code>{8C060166-C600-455E-AA05-6F6019BB58DA}</code>, and disables USB Selective Suspend (<code>DeviceIdleEnabled=0</code>, <code>DefaultIdleState=0</code>, <code>UserSetDeviceIdleEnabled=0</code>) so analog filter bias/CV clocks never glitch.</li><li><a href="../driver_x64/src/afb16_winusb.c"> PH0 </a> (1,720 lines, C11):<ul><li><strong>3-Tier Device Discovery</strong>: (1) Canonical Waldorf GUID <code>{8C060166-C600-455E-AA05-6F6019BB58DA}</code>, (2) standard <code>GUID_DEVINTERFACE_USB_DEVICE</code> (<code>{A5DCBF10-6530-11D2-901F-00C04FB951ED}</code>) filtered by <code>VID_12E6&amp;PID_0012</code>, (3) registry scan of <code>HKLM\SYSTEM\CurrentControlSet\Enum\USB\VID_12E6&amp;PID_0012\*\Device Parameters</code> for any custom <code>DeviceInterfaceGUID</code>/<code>DeviceInterfaceGUIDs</code> created by Zadig.</li><li><strong>High-Speed Isochronous Pump</strong>: Queues <strong>4 overlapping 8 ms URBs</strong> (<code>64</code> microframes/URB = <code>32 ms</code> total flight depth) using <code>WinUsb_RegisterIsochBuffer</code>, <code>WinUsb_WriteIsochPipeAsap</code>, and <code>WinUsb_ReadIsochPipeAsap</code>—permanently resolving the missing <code>ASAP</code> flag bug on modern Intel, AMD, ASMedia, and Renesas xHCI (<code>USBXHCI.SYS</code>) controllers.</li><li><strong>Sample Rate Conversion</strong>: Catmull-Rom 4-point cubic Hermite interpolator between arbitrary host rates (<code>8–200 kHz</code>) and hardware <code>44.1 kHz</code> (direct pass-through when <code>hostRate == 44100.0</code>).</li></ul></li><li><a href="../driver_x64/src/afb16.def"> PH0 </a>: Exports all 28 <code>__cdecl</code> functions verbatim.</li><li>Pre-built binaries: <code>bin/x64/{afb16.dll, afb16_tool.exe}</code> and <code>bin/x86/{afb16.dll, afb16_tool.exe}</code>.</li></ul>
+</section>
+<section class="wiki-section" id="9-reconstructed-waldorf-afb16-cc-sdk-reference-sdk" data-title="9. Reconstructed Waldorf AFB16 C/C++ SDK Reference (`sdk/`)">
+<h2>9. Reconstructed Waldorf AFB16 C/C++ SDK Reference (<code>sdk/</code>)<a class="h-anchor" href="#9-reconstructed-waldorf-afb16-cc-sdk-reference-sdk" aria-label="Link to section">#</a></h2>
+<h3 id="91-integration-pattern">9.1 Integration Pattern<a class="h-anchor" href="#91-integration-pattern" aria-label="Link to section">#</a></h3>
+<p>Client plug-ins <strong>do not</strong> link statically to an import <code>.lib</code> (which would prevent plug-in loading on machines without AFB16 drivers). Instead, compile <a href="../sdk/src/afblib.c"> PH1 </a> directly into the binary and include <a href="../sdk/include/afbsdk.h"> PH2 </a>:</p>
+<ul><li>First call to <code>AFBGetInfo()</code> or <code>AFBLogIn()</code> auto-invokes <code>AFBInit(0)</code> (<code>LoadLibraryA(&quot;afb16.dll&quot;)</code>).</li><li>If <code>afb16.dll</code> is absent, <code>AFBGetInfo()</code> returns a safe static fallback (<code>dllVersion=&quot;1.0&quot;</code>, <code>driverVersion=&quot;not present&quot;</code>, <code>firmwareVersion=&quot;-&quot;</code>, <code>apiRevision=1</code>, <code>numFilters=0</code>) and all other calls safely return <code>-1</code> (<code>AFB_ERR_GENERAL</code>).</li><li><strong>Canonical online check</strong> (identical to <code>rot.dll</code>, <code>messing.dll</code>, <code>PPG red.dll</code>): <code>AFBGetInfo()-&gt;numFilters &gt; 0</code>.</li></ul>
+<h3 id="92-constants-handles-error-codes">9.2 Constants, Handles &amp; Error Codes<a class="h-anchor" href="#92-constants-handles-error-codes" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Hardware Limits</strong>: <code>AFB_NUM_FILTERS = 16</code>, <code>AFB_MAX_CLIENTS = 16</code>, <code>AFB_HARDWARE_SAMPLE_RATE = 44100.0</code>, sample rate <code>[8000.0 .. 200000.0]</code>, <code>AFB_MAX_BLOCK_SIZE = 4096</code>, <code>AFB_MAX_EVENTS_PER_BLOCK = 512</code>.</li><li><strong>Handle Encoding</strong>:<ul><li>Client handle: <code>0x0AFB0000 | ((seq &amp; 0xFFF) &lt;&lt; 4) | (slot &amp; 0xF)</code> &rarr; <code>AFB_CLIENT_SLOT(h) = h &amp; 0x0F</code>.</li><li>Filter handle: <code>0x1AFB0000 | ((seq &amp; 0xFFF) &lt;&lt; 4) | (channel &amp; 0xF)</code> &rarr; <code>AFB_FILTER_CHANNEL(h) = h &amp; 0x0F</code>.</li></ul></li></ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Error Constant</th><th style="text-align:center">Value</th><th style="text-align:left">Meaning</th></tr></thead><tbody><tr><td style="text-align:left"><code>AFB_OK</code></td><td style="text-align:center"><code>0</code></td><td style="text-align:left">Success</td></tr><tr><td style="text-align:left"><code>AFB_ERR_GENERAL</code></td><td style="text-align:center"><code>-1</code></td><td style="text-align:left">DLL missing, hardware disconnected, or USB stream stopped</td></tr><tr><td style="text-align:left"><code>AFB_ERR_NO_FREE_FILTER</code></td><td style="text-align:center"><code>-2</code></td><td style="text-align:left">All 16 hardware filters locked at priority <code>14</code> or <code>15</code></td></tr><tr><td style="text-align:left"><code>AFB_ERR_MAX_CLIENTS</code></td><td style="text-align:center"><code>-3</code></td><td style="text-align:left">All 16 client login slots occupied</td></tr><tr><td style="text-align:left"><code>AFB_ERR_INVALID_CLIENT</code></td><td style="text-align:center"><code>-4</code></td><td style="text-align:left">Invalid or logged-out client handle</td></tr><tr><td style="text-align:left"><code>AFB_ERR_INVALID_FILTER</code></td><td style="text-align:center"><code>-5</code></td><td style="text-align:left">Invalid or freed filter handle</td></tr><tr><td style="text-align:left"><code>AFB_ERR_OUT_OF_RANGE</code></td><td style="text-align:center"><code>-8</code></td><td style="text-align:left"><code>sampleRate</code>, <code>blockSize</code>, <code>mode</code>, <code>type</code>, or <code>deltaFrames</code> out of range</td></tr><tr><td style="text-align:left"><code>AFB_ERR_FILTER_STOLEN</code></td><td style="text-align:center"><code>-9</code></td><td style="text-align:left">Filter stolen by another <code>AFBGetFilter()</code> call (returned once after anti-click fadeout)</td></tr></tbody></table></div>
+<h3 id="93-public-sdk-exports-17-functions-afbinit0">9.3 Public SDK Exports (17 Functions — <code>AFBInit(0)</code>)<a class="h-anchor" href="#93-public-sdk-exports-17-functions-afbinit0" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">#</th><th style="text-align:left">Export</th><th style="text-align:left">Signature &amp; Behavior</th></tr></thead><tbody><tr><td style="text-align:center">1</td><td style="text-align:left"><code>AFBGetInfo</code></td><td style="text-align:left"><code>AFBInfo *AFBGetInfo(void)</code> — Returns runtime descriptor (<code>dllVersion</code>, <code>driverVersion</code>, <code>firmwareVersion</code>, <code>apiRevision</code>, <code>numFilters</code>, <code>sharedMem</code>, <code>dmaBuffer</code>, <code>processCount</code>). Size: <code>40 B</code> on x86, <code>64 B</code> on x64 (<code>#pragma pack(push, 4)</code>).</td></tr><tr><td style="text-align:center">2</td><td style="text-align:left"><code>AFBLogIn</code></td><td style="text-align:left"><code>int AFBLogIn(void)</code> — Allocates client slot (defaults: <code>44100.0 Hz</code>, <code>blockSize = 1024</code>).</td></tr><tr><td style="text-align:center">3</td><td style="text-align:left"><code>AFBSetSampleRate</code></td><td style="text-align:left"><code>int AFBSetSampleRate(int client, double sampleRate)</code> — Configures host-to-44.1 kHz SRC (<code>8000..200000 Hz</code>). Call in VST <code>setSampleRate()</code> / <code>resume()</code>.</td></tr><tr><td style="text-align:center">4</td><td style="text-align:left"><code>AFBSetBlockSize</code></td><td style="text-align:left"><code>int AFBSetBlockSize(int client, int blockSize)</code> — Sets max block size (<code>0..4096</code>). Call in VST <code>setBlockSize()</code>.</td></tr><tr><td style="text-align:center">5</td><td style="text-align:left"><code>AFBGetLatency</code></td><td style="text-align:left"><code>int AFBGetLatency(int client)</code> — Exact round-trip PDC latency in host frames (pass to <code>setInitialDelay()</code>): <span class='math-inline'>&lfloor; <span class='math-frac'><span class='num'>2 &middot; <span class='math-txt'>blockSize</span> &middot; r + &lfloor;<span class='math-txt'>latency</span><sub><span class='math-txt'>cfg</span></sub>/2&rfloor; &middot; 88.2 + 160</span><span class='den'>r</span></span> &rfloor;</span> where <span class='math-inline'>r = 44100 / f<sub>s</sub></span>.</td></tr><tr><td style="text-align:center">6</td><td style="text-align:left"><code>AFBLogOut</code></td><td style="text-align:left"><code>int AFBLogOut(int client)</code> — Releases client slot and auto-frees all owned filters.</td></tr><tr><td style="text-align:center">7</td><td style="text-align:left"><code>AFBGetFilter</code></td><td style="text-align:left"><code>int AFBGetFilter(int client)</code> — Allocates idle filter first (default priority <code>13</code>, <code>AFB_CUTOFF_HZ</code>, <code>24 dB/oct</code>); otherwise steals oldest filter at lowest priority <code>&lt; 14</code>.</td></tr><tr><td style="text-align:center">8</td><td style="text-align:left"><code>AFBFreeFilter</code></td><td style="text-align:left"><code>int AFBFreeFilter(int filter)</code> — Immediately returns filter to pool.</td></tr><tr><td style="text-align:center">9</td><td style="text-align:left"><code>AFBSetFilterCutoffMode</code></td><td style="text-align:left"><code>int AFBSetFilterCutoffMode(int filter, int mode)</code> — <code>AFB_CUTOFF_SEMITONES (0)</code> (MIDI pitch; used by PPG Red &amp; KUPFER) or <code>AFB_CUTOFF_HZ (1)</code> (<code>12.29..20000 Hz</code>; used by ROT &amp; Messing).</td></tr><tr><td style="text-align:center">10</td><td style="text-align:left"><code>AFBSetFilterType</code></td><td style="text-align:left"><code>int AFBSetFilterType(int filter, int type)</code> — <code>AFB_FILTER_24DB (0)</code> (4-pole) or <code>AFB_FILTER_12DB (1)</code> (2-pole).</td></tr><tr><td style="text-align:center">11</td><td style="text-align:left"><code>AFBSetFilterParameters</code></td><td style="text-align:left"><code>int AFBSetFilterParameters(int filter, float cutoff, float resonance, float drive, float cutoffGlide, float outputGain, int deltaFrames)</code> — Queues timestamped CV/gain update.</td></tr><tr><td style="text-align:center">12</td><td style="text-align:left"><code>AFBSetFilterPriority</code></td><td style="text-align:left"><code>int AFBSetFilterPriority(int filter, int priority)</code> — <code>0</code> frees filter; <code>1..13</code> stealable (<code>13</code> default); <code>14..15</code> locked/non-stealable.</td></tr><tr><td style="text-align:center">13</td><td style="text-align:left"><code>AFBProcess</code></td><td style="text-align:left"><code>int AFBProcess(int filter, const float *in, float *out, int sampleFrames)</code> — Streams mono 32-bit float audio (in-place safe).</td></tr><tr><td style="text-align:center">14</td><td style="text-align:left"><code>AFBSetBlocking</code></td><td style="text-align:left"><code>int AFBSetBlocking(int blocking)</code> — Set <code>1</code> during DAW offline export (<code>kVstProcessLevelOffline == 4</code>) to throttle host to 1x real-time USB speed; <code>0</code> for real-time ASIO.</td></tr><tr><td style="text-align:center">15</td><td style="text-align:left"><code>AFBGetBlocking</code></td><td style="text-align:left"><code>int AFBGetBlocking(void)</code> — Returns current blocking flag (<code>0</code> or <code>1</code>).</td></tr><tr><td style="text-align:center">16</td><td style="text-align:left"><code>afblog</code></td><td style="text-align:left"><code>void afblog(const char *fmt, ...)</code> — Diagnostic printf hook (no-op in release).</td></tr><tr><td style="text-align:center">17</td><td style="text-align:left"><code>afblogflush</code></td><td style="text-align:left"><code>void afblogflush(void)</code> — Diagnostic log flush (no-op in release).</td></tr></tbody></table></div>
+<h3 id="94-private-control-panel-exports-11-functions-afbinit0x16111964">9.4 Private / Control Panel Exports (11 Functions — <code>AFBInit(0x16111964)</code>)<a class="h-anchor" href="#94-private-control-panel-exports-11-functions-afbinit0x16111964" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">#</th><th style="text-align:left">Export</th><th style="text-align:left">Signature</th><th style="text-align:left">Purpose</th></tr></thead><tbody><tr><td style="text-align:center">18</td><td style="text-align:left"><code>AFB_getConst</code></td><td style="text-align:left"><code>int AFB_getConst(AFBConst *c)</code></td><td style="text-align:left">Reads <code>1,056</code>-byte <code>AFBConst</code> from registry (<code>1</code> = loaded, <code>2</code> = factory defaults written).</td></tr><tr><td style="text-align:center">19</td><td style="text-align:left"><code>AFB_setConst</code></td><td style="text-align:left"><code>int AFB_setConst(const AFBConst *c)</code></td><td style="text-align:left">Saves <code>AFBConst</code> to registry, updates live DAC tables, repacks trimpots.</td></tr><tr><td style="text-align:center">20</td><td style="text-align:left"><code>AFB_UploadFirmware</code></td><td style="text-align:left"><code>int AFB_UploadFirmware(const char *filename)</code></td><td style="text-align:left">Sends <code>.afb</code> image (<code>&lt;= 16 KB</code>) over Isoch OUT Pipe 0.</td></tr><tr><td style="text-align:center">21</td><td style="text-align:left"><code>AFB_FirmwareVersion</code></td><td style="text-align:left"><code>const char *AFB_FirmwareVersion(void)</code></td><td style="text-align:left">Returns live firmware string from USB String Descriptor <code>4</code>.</td></tr><tr><td style="text-align:center">22</td><td style="text-align:left"><code>AFB_LedMask</code></td><td style="text-align:left"><code>int AFB_LedMask(void)</code></td><td style="text-align:left">Returns <code>0x10000 \| 16-bit active filter mask</code> when online, <code>0</code> when offline.</td></tr><tr><td style="text-align:center">23</td><td style="text-align:left"><code>AFB_TuneFilters</code></td><td style="text-align:left"><code>int AFB_TuneFilters(void)</code></td><td style="text-align:left">Launches background 7-point self-oscillation frequency-counter tuning (<code>27.5 Hz .. 7.04 kHz</code>).</td></tr><tr><td style="text-align:center">24</td><td style="text-align:left"><code>AFB_Calibrate</code></td><td style="text-align:left"><code>int AFB_Calibrate(void)</code></td><td style="text-align:left">Launches background 32-trimpot DAC calibration.</td></tr><tr><td style="text-align:center">25</td><td style="text-align:left"><code>AFB_StopTuning</code></td><td style="text-align:left"><code>int AFB_StopTuning(void)</code></td><td style="text-align:left">Aborts active tuning/calibration and restores pre-run <code>AFBConst</code> snapshot.</td></tr><tr><td style="text-align:center">26</td><td style="text-align:left"><code>AFB_TuneState</code></td><td style="text-align:left"><code>int AFB_TuneState(void)</code></td><td style="text-align:left"><code>0</code> idle, <code>1</code> calibrating, <code>2..8</code> tuning steps <code>1..7</code>.</td></tr><tr><td style="text-align:center">27</td><td style="text-align:left"><code>AFB_TuneMeasuredFrq</code></td><td style="text-align:left"><code>float AFB_TuneMeasuredFrq(int filterIdx)</code></td><td style="text-align:left">Live measured self-oscillation frequency (Hz) for channel <code>0..15</code>.</td></tr><tr><td style="text-align:center">28</td><td style="text-align:left"><code>AFB_GetTuneAudio</code></td><td style="text-align:left"><code>int AFB_GetTuneAudio(int16_t *buf, int maxSamples)</code></td><td style="text-align:left">Copies live summed 16-bit PCM tuning monitor waveform for scope/audition.</td></tr></tbody></table></div>
+</section>
+<section class="wiki-section" id="10-original-2003-waldorf-vst-suite-ppg-red-soundbanks-plugins_unpacked" data-title="10. Original 2003 Waldorf VST Suite &amp; PPG Red Soundbanks (`plugins_unpacked/`)">
+<h2>10. Original 2003 Waldorf VST Suite &amp; PPG Red Soundbanks (<code>plugins_unpacked/</code>)<a class="h-anchor" href="#10-original-2003-waldorf-vst-suite-ppg-red-soundbanks-plugins_unpacked" aria-label="Link to section">#</a></h2>
+<p>Extracted byte-perfectly from Waldorf&#x27;s MindVision Installer VISE <code>afb_plugins.exe</code> (which stored payloads as 16-bit word-swapped raw Deflate streams). All three binaries are 32-bit <code>x86</code> VST2 plug-ins compiled <code>2003-09-13</code> and run natively on 64-bit Windows 10/11 via REAPER&#x27;s x86 bridge or jBridge when paired with <code>C:\Windows\SysWOW64\afb16.dll</code>.</p>
+<h3 id="101-waldorf-rot-rotdll-analog-filter-step-sequencer">10.1 Waldorf <strong>ROT</strong> (<code>rot.dll</code>) — Analog Filter Step Sequencer<a class="h-anchor" href="#101-waldorf-rot-rotdll-analog-filter-step-sequencer" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Signal Path &amp; Modes</strong>: Insert effect (reserves 1 filter mono, 2 filters stereo). Offers 4 filter types:<ul><li><strong>12/24 dB Lowpass</strong>: Direct external AFB16 analog filter.</li><li><strong>12/24 dB Highpass</strong>: Pure host CPU digital filter (reserves zero AFB16 channels).</li><li><strong>12/24 dB Bandpass</strong>: Hybrid serial combination of host digital HP + AFB16 analog LP (<code>Cutoff 2</code> adjusts bandwidth).</li><li><strong>12/24 dB Notch</strong>: Hybrid digital/analog band-stop (<code>Cutoff 2</code> adjusts bandwidth).</li></ul></li><li><strong>Step Sequencer</strong>: Dual 16-step matrices (<strong>Cutoff</strong> and <strong>Resonance</strong>, bipolar <code>-64..+64</code> mod depth), <code>Length</code> <code>1..16</code>, host-synced <code>Clock</code> (<code>1/64t .. 8 bars</code>, triplets &amp; dotted), <code>Swing</code> (<code>0..100%</code>), <code>Smooth</code> vs <code>Env</code> (<code>Rise</code>/<code>Fall</code>) step interpolation, 8 instant-recall pattern slots per program, 10 preset shapes (<code>Ctrl</code> positive-only, <code>Ctrl+Shift</code> negative-only, <code>Alt</code> vertical mirror), Grid Mode &amp; Resolution snap, and automatic <strong>Clock Offset</strong> latency compensation for legacy hosts (Cubase VST/SX v1.x, Nuendo v1.x).</li></ul>
+<h4 id="rot-midi-controller-map-manual-p-6162">ROT MIDI Controller Map (Manual p. 61–62)<a class="h-anchor" href="#rot-midi-controller-map-manual-p-6162" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">CC</th><th style="text-align:left">Parameter</th><th style="text-align:center">CC</th><th style="text-align:left">Parameter</th><th style="text-align:center">CC</th><th style="text-align:left">Parameter</th></tr></thead><tbody><tr><td style="text-align:center"><code>1</code></td><td style="text-align:left">Pattern</td><td style="text-align:center"><code>72</code></td><td style="text-align:left">Type</td><td style="text-align:center"><code>87</code></td><td style="text-align:left">Resonance Mod</td></tr><tr><td style="text-align:center"><code>7</code></td><td style="text-align:left">Volume</td><td style="text-align:center"><code>73</code></td><td style="text-align:left">Slope</td><td style="text-align:center"><code>88</code></td><td style="text-align:left">Resonance Rise</td></tr><tr><td style="text-align:center"><code>12</code></td><td style="text-align:left">Bypass</td><td style="text-align:center"><code>74</code></td><td style="text-align:left">Cutoff</td><td style="text-align:center"><code>89</code></td><td style="text-align:left">Resonance Fall</td></tr><tr><td style="text-align:center"><code>13</code></td><td style="text-align:left">Clock</td><td style="text-align:center"><code>75</code></td><td style="text-align:left">Cutoff Offset</td><td style="text-align:center"><code>16..31</code></td><td style="text-align:left">Cutoff Steps <code>01..16</code></td></tr><tr><td style="text-align:center"><code>14</code></td><td style="text-align:left">Swing</td><td style="text-align:center"><code>76</code></td><td style="text-align:left">Cutoff Mod Mode</td><td style="text-align:center"><code>48..63</code></td><td style="text-align:left">Resonance Steps <code>01..16</code></td></tr><tr><td style="text-align:center"><code>15</code></td><td style="text-align:left">Length</td><td style="text-align:center"><code>77</code></td><td style="text-align:left">Cutoff Mod</td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"><code>70</code></td><td style="text-align:left">Drive</td><td style="text-align:center"><code>78</code></td><td style="text-align:left">Cutoff Rise</td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"><code>71</code></td><td style="text-align:left">Resonance</td><td style="text-align:center"><code>79</code></td><td style="text-align:left">Cutoff Fall</td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"><code>86</code></td><td style="text-align:left">Resonance Mod Mode</td><td style="text-align:center"></td><td style="text-align:left"></td></tr></tbody></table></div>
+<h3 id="102-waldorf-messing-messingdll-v10-analog-overdrive">10.2 Waldorf <strong>Messing</strong> (<code>messing.dll</code>, v1.0) — Analog Overdrive<a class="h-anchor" href="#102-waldorf-messing-messingdll-v10-analog-overdrive" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Signal Path</strong>: <code>Input Gain (-∞..0 dB)</code> &rarr; <strong>PRE</strong> AFB16 24 dB Analog Lowpass (<code>12.29..20000 Hz</code>, Resonance <code>0..100%</code>, self-oscillates above <code>~75–80%</code>; &quot;Pre Active Off&quot; opens cutoff to max / resonance to min since the hardware filter is physically fixed before the VCA) &rarr; <strong>Drive</strong> AFB16 Analog Overdrive VCA (<code>0..+54 dB</code>, up to <code>50,000%</code> gain; audible analog noise floor at max drive is normal—use a post gate) &rarr; <strong>POST</strong> 12 dB Digital Guitar-Amp EQ (<code>Tone</code> <code>2..10 kHz</code>, <code>Emphasis</code> <code>0..100%</code>) &rarr; <code>Volume (-∞..0 dB)</code>.</li><li><strong>Fictional Pre-Clip VU Meter</strong>: Below <code>0 dB</code> shows actual input level; above <code>0 dB</code> shows the <em>fictional</em> gain before analog clipping (<code>+12 dB</code> soft warmth, <code>+24 dB</code> recognizable overdrive, <code>+48 dB+</code> full saturation meltdown).</li><li><strong>UI</strong>: Displays parameter values inside the red acrylic stripe on hover/drag; <code>Bypass</code> neutralizes parameters (non-true hardware bypass) while retaining <code>Volume</code> control.</li></ul>
+<h3 id="103-waldorf-ppg-red-ppg-reddll-v121-analog-filtered-ppg-wave-vsti">10.3 Waldorf <strong>PPG Red</strong> (<code>PPG red.dll</code>, v1.21) — Analog-Filtered PPG Wave VSTi<a class="h-anchor" href="#103-waldorf-ppg-red-ppg-reddll-v121-analog-filtered-ppg-wave-vsti" aria-label="Link to section">#</a></h3>
+<ul><li>PPG Wave 2.V wavetable engine (64-wave wavetables, dual oscillators, 3 envelopes, LFO, arpeggiator, True PPG mode) with each polyphonic voice routed through a dedicated AFB16 analog filter.</li><li><strong>v1.21 Additions</strong> (from <code>afb_plugins_chnglog.txt</code>): Added <strong>AFB Filter Drive</strong> knob and <strong>AFB 12 dB Filter Type</strong> switch directly on the GUI.</li><li><strong>Latency Tip</strong>: For legacy hosts lacking VSTi PDC, open the <strong>About box</strong> to read exact round-trip latency in ms and apply a negative MIDI track delay.</li><li><strong>11 Preserved <code>.fxb</code> Soundbanks</strong> (<code>plugins_unpacked/PPG Red Banks/</code>):<ul><li><em>Historic 1984–1985 PPG Wave 2.3 Transcriptions</em> (expanded 101–128 by Michael Johnson): <code>Factories 1984.fxb</code>, <code>Factory 1984.fxb</code>, <code>Andrew Thomas 1985.fxb</code>, <code>Volker Barber 1984.fxb</code>, <code>Volker Barber 1985.fxb</code>.</li><li><em>2000 Programmed Banks</em>: <code>DKDent.fxb</code> (Dirk Krause / Armageddon Dildos), <code>Michael Johnson.fxb</code>, <code>Photic.fxb</code> (Wolfgang Thums), <code>Till Kopper.fxb</code>, <code>Volker Barber 2000.fxb</code>, <code>Misc.fxb</code> (signed <code>jh</code> Jörg Hüttner, <code>S</code> Stefan Stenzel, <code>T</code> Holger &quot;Tsching&quot; Steinbrink, <code>WMF</code> Wolfram Franke).</li></ul></li></ul>
+<h4 id="ppg-red-midi-controller-map-manual-p-6364">PPG Red MIDI Controller Map (Manual p. 63–64)<a class="h-anchor" href="#ppg-red-midi-controller-map-manual-p-6364" aria-label="Link to section">#</a></h4>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">CC</th><th style="text-align:left">Parameter</th><th style="text-align:center">CC</th><th style="text-align:left">Parameter</th><th style="text-align:center">CC</th><th style="text-align:left">Parameter</th><th style="text-align:center">CC</th><th style="text-align:left">Parameter</th></tr></thead><tbody><tr><td style="text-align:center"><code>1</code></td><td style="text-align:left">Modwheel</td><td style="text-align:center"><code>22</code></td><td style="text-align:left">ENV2 Attack</td><td style="text-align:center"><code>42</code></td><td style="text-align:left">Arp Range</td><td style="text-align:center"><code>63</code></td><td style="text-align:left">Mod &gt; Loudness</td></tr><tr><td style="text-align:center"><code>7</code></td><td style="text-align:left">Volume</td><td style="text-align:center"><code>23</code></td><td style="text-align:left">ENV2 Decay</td><td style="text-align:center"><code>43</code></td><td style="text-align:left">Detune</td><td style="text-align:center"><code>64</code></td><td style="text-align:left">Sustain Pedal</td></tr><tr><td style="text-align:center"><code>8</code></td><td style="text-align:left">Basis</td><td style="text-align:center"><code>24</code></td><td style="text-align:left">ENV2 Sustain</td><td style="text-align:center"><code>44</code></td><td style="text-align:left">Mod &gt; Osc</td><td style="text-align:center"><code>70</code></td><td style="text-align:left">Touch &gt; Waves</td></tr><tr><td style="text-align:center"><code>10</code></td><td style="text-align:left">Panning</td><td style="text-align:center"><code>25</code></td><td style="text-align:left">ENV2 Release</td><td style="text-align:center"><code>45</code></td><td style="text-align:left">Mod &gt; Sub</td><td style="text-align:center"><code>71</code></td><td style="text-align:left">VCF Emphasis</td></tr><tr><td style="text-align:center"><code>12</code></td><td style="text-align:left">LFO Delay</td><td style="text-align:center"><code>26</code></td><td style="text-align:left">Waves-Osc</td><td style="text-align:center"><code>46</code></td><td style="text-align:left">ENV3 &gt; Osc</td><td style="text-align:center"><code>72</code></td><td style="text-align:left">Touch &gt; Filter</td></tr><tr><td style="text-align:center"><code>13</code></td><td style="text-align:left">LFO Shape</td><td style="text-align:center"><code>27</code></td><td style="text-align:left">Waves-Sub</td><td style="text-align:center"><code>47</code></td><td style="text-align:left">ENV3 &gt; Sub</td><td style="text-align:center"><code>73</code></td><td style="text-align:left">Touch &gt; Loudness</td></tr><tr><td style="text-align:center"><code>14</code></td><td style="text-align:left">LFO Rate</td><td style="text-align:center"><code>28</code></td><td style="text-align:left">ENV1 &gt; VCF</td><td style="text-align:center"><code>48..55</code></td><td style="text-align:left">Semitone <code>1..8</code></td><td style="text-align:center"><code>74</code></td><td style="text-align:left">VCF Cutoff</td></tr><tr><td style="text-align:center"><code>15</code></td><td style="text-align:left">ENV3 Attack</td><td style="text-align:center"><code>29</code></td><td style="text-align:left">ENV2 &gt; Loudness</td><td style="text-align:center"><code>56</code></td><td style="text-align:left">Key &gt; Waves</td><td style="text-align:center"><code>75</code></td><td style="text-align:left">Touch &gt; Mod</td></tr><tr><td style="text-align:center"><code>16</code></td><td style="text-align:left">ENV3 Decay</td><td style="text-align:center"><code>30</code></td><td style="text-align:left">ENV1 &gt; Waves</td><td style="text-align:center"><code>57</code></td><td style="text-align:left">Key &gt; Filter</td><td style="text-align:center"><code>76</code></td><td style="text-align:left">Bend &gt; Pitch</td></tr><tr><td style="text-align:center"><code>17</code></td><td style="text-align:left">ENV3 Att</td><td style="text-align:center"><code>31</code></td><td style="text-align:left">LFO Sync</td><td style="text-align:center"><code>58</code></td><td style="text-align:left">Key &gt; Loudness</td><td style="text-align:center"><code>77</code></td><td style="text-align:left">Bend &gt; Filter</td></tr><tr><td style="text-align:center"><code>18</code></td><td style="text-align:left">ENV1 Attack</td><td style="text-align:center"><code>33</code></td><td style="text-align:left">True PPG</td><td style="text-align:center"><code>59</code></td><td style="text-align:left">Vel &gt; Filter</td><td style="text-align:center"><code>78</code></td><td style="text-align:left">Bend &gt; Waves</td></tr><tr><td style="text-align:center"><code>19</code></td><td style="text-align:left">ENV1 Decay</td><td style="text-align:center"><code>34</code></td><td style="text-align:left">Out 3-4</td><td style="text-align:center"><code>60</code></td><td style="text-align:left">Vel &gt; Loudness</td><td style="text-align:center"><code>79</code></td><td style="text-align:left">Bend Interval</td></tr><tr><td style="text-align:center"><code>20</code></td><td style="text-align:left">ENV1 Sustain</td><td style="text-align:center"><code>35</code></td><td style="text-align:left">Wavetable</td><td style="text-align:center"><code>61</code></td><td style="text-align:left">Mod &gt; Waves</td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"><code>21</code></td><td style="text-align:left">ENV1 Release</td><td style="text-align:center"><code>36</code></td><td style="text-align:left">Upper Waves</td><td style="text-align:center"><code>62</code></td><td style="text-align:left">Mod &gt; Filter</td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"><code>37</code></td><td style="text-align:left">Sub-Waves</td><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"><code>38</code></td><td style="text-align:left">Keyb Mode</td><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"><code>39</code></td><td style="text-align:left">Arp Active</td><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"><code>40</code></td><td style="text-align:left">Arp Mode</td><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"></td><td style="text-align:left"></td></tr><tr><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"><code>41</code></td><td style="text-align:left">Arp Rate</td><td style="text-align:center"></td><td style="text-align:left"></td><td style="text-align:center"></td><td style="text-align:left"></td></tr></tbody></table></div>
+</section>
+<section class="wiki-section" id="11-afb16-kupfer-modern-64-bit-vst3-vst2-standalone-workstation-plugin_kupfer" data-title="11. AFB16 KUPFER — Modern 64-Bit VST3 / VST2 / Standalone Workstation (`plugin_kupfer/`)">
+<h2>11. AFB16 KUPFER — Modern 64-Bit VST3 / VST2 / Standalone Workstation (<code>plugin_kupfer/</code>)<a class="h-anchor" href="#11-afb16-kupfer-modern-64-bit-vst3-vst2-standalone-workstation-plugin_kupfer" aria-label="Link to section">#</a></h2>
+<p>Named in Waldorf&#x27;s 2003 metallurgical/color tradition (<strong>ROT</strong> = Red, <strong>Messing</strong> = Brass, <strong>KUPFER</strong> = Copper), KUPFER is a zero-dependency C++17 native 64-bit workstation exposing <strong>all 16 AFB16 channels simultaneously</strong> plus capabilities Waldorf&#x27;s 2003 software never implemented.</p>
+<h3 id="111-build-targets-binary-identifiers">11.1 Build Targets &amp; Binary Identifiers<a class="h-anchor" href="#111-build-targets-binary-identifiers" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Target</th><th style="text-align:left">Artifact</th><th style="text-align:left">Technical ABI Details</th></tr></thead><tbody><tr><td style="text-align:left"><strong>VST 3.7 Single-Component</strong></td><td style="text-align:left"><code>bin/VST3_Bundle/Waldorf_AFB16_Kupfer.vst3</code> (and flat <code>bin/Waldorf_AFB16_Kupfer.vst3</code>)</td><td style="text-align:left">Clean-room Windows COM-compatible VST3 ABI (<code>FUnknown</code>, <code>IComponent</code>, <code>IAudioProcessor</code>, <code>IEditController</code>, <code>IPlugView</code>). Class ID: <code>{AFB16026, 16111964, 57414C44, 4B555046}</code> (<code>WALD</code> <code>KUPF</code>).</td></tr><tr><td style="text-align:left"><strong>VST 2.4 (x64)</strong></td><td style="text-align:left"><code>bin/Waldorf_AFB16_Kupfer_VST2_x64.dll</code></td><td style="text-align:left">Clean-room VST2 ABI exporting <code>VSTPluginMain</code> &amp; <code>main</code>. Unique ID: <code>&#x27;AK16&#x27;</code>. Offline render detection via <code>audioMasterGetCurrentProcessLevel == 4</code>.</td></tr><tr><td style="text-align:left"><strong>Standalone Desktop App</strong></td><td style="text-align:left"><code>bin/AFB16_Kupfer_Standalone.exe</code></td><td style="text-align:left">Win32 Direct2D GUI + 48 kHz / 256-frame WinMM <code>waveOut</code> (4 buffers) + auto-connected WinMM <code>midiInOpen</code> (device 0).</td></tr><tr><td style="text-align:left"><strong>State Serialization</strong></td><td style="text-align:left"><code>KupferStateChunk</code></td><td style="text-align:left">Magic <code>0x4B555046</code> (<code>&#x27;KUPF&#x27;</code>), version <code>1</code>, <code>64</code> normalized float params + <code>20×18</code> pin matrix byte array.</td></tr></tbody></table></div>
+<h3 id="112-dual-mode-engine-real-afb16-usb-hardware-2x-oversampled-zdf-analog-twin">11.2 Dual-Mode Engine: Real AFB16 USB Hardware + 2x-Oversampled ZDF Analog Twin<a class="h-anchor" href="#112-dual-mode-engine-real-afb16-usb-hardware-2x-oversampled-zdf-analog-twin" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Auto Hardware Mode</strong>: Logs into <code>afb16.dll</code>, claims all 16 filters in <code>AFB_CUTOFF_SEMITONES</code> mode (leveraging each channel&#x27;s 7-point calibrated DAC curve), switches 24/12 dB slopes per channel, respects <code>PARAM_LOCK_FILTERS</code> (Priority <code>15</code> vs <code>13</code>), paces offline renders via <code>AFBSetBlocking(1)</code>, and reports exact multi-stage PDC (<code>m_hwSinglePassLatency * passDepth</code>).</li><li><strong>ZDF Analog Twin (<code>A/B Compare</code> / Offline Fallback)</strong>: 16-channel <strong>2x-oversampled Topology-Preserving Transform (TPT) Zero-Delay Feedback</strong> 4-pole ladder (<code>24 dB/oct</code>, feedback <span class='math-inline'>k<sub>4</sub> &isin; [0, 4.82]</span> entering sine self-oscillation at <code>res &gt;= 0.82</code> seeded by <code>1e-6</code> thermal floor) and 2-pole Sallen-Key/SVF (<code>12 dB/oct</code> with soft-clipped BP) + quartic <code>+54 dB</code> asymmetric VCA saturator (<code>1 + d^4 * 320</code>, even+odd <code>asym</code> shaper, <code>fast_tanh</code>, 10 Hz DC blocker).</li></ul>
+<h3 id="113-the-8-routing-synthesis-topologies-kupferenginemode">11.3 The 8 Routing &amp; Synthesis Topologies (<code>KupferEngineMode</code>)<a class="h-anchor" href="#113-the-8-routing-synthesis-topologies-kupferenginemode" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">#</th><th style="text-align:left">Engine Mode</th><th style="text-align:left">Signal Architecture &amp; Capabilities</th></tr></thead><tbody><tr><td style="text-align:center">0</td><td style="text-align:left"><strong>Parallel 16 Spectral Bank</strong></td><td style="text-align:left">Stereo In + Exciter across all 16 filters in parallel, scale/formant-tuned, stereo pan spread, optional ring/phase FM and neighbor ring feedback.</td></tr><tr><td style="text-align:center">1</td><td style="text-align:left"><strong>Poly-16 MIDI Analog Synth</strong></td><td style="text-align:left">16-voice polyphonic MIDI allocation (oldest-voice stealing). At <code>Resonance &gt;= 82%</code>, filters act as 16 envelope-gated pure analog self-oscillating VCOs; below <code>82%</code>, voice envelopes gate external input + internal exciter.</td></tr><tr><td style="text-align:center">2</td><td style="text-align:left"><strong>Series Multi-Pole Cascade</strong></td><td style="text-align:left"><code>slopeMode &lt; 0.8</code>: <strong>4×4 Quad-Series</strong> (<code>96 dB/oct</code>, <code>+216 dB</code> 4-stage VCA saturation, <code>4×</code> PDC). <code>slopeMode &gt;= 0.8</code>: <strong>1×16 Full Hyper-Cascade</strong> (<code>384 dB/oct</code> analog dispersion line, <code>16×</code> PDC).</td></tr><tr><td style="text-align:center">3</td><td style="text-align:left"><strong>16-Ch Granular Filter Cloud</strong></td><td style="text-align:left">4-second rolling stereo capture buffer with <code>FREEZE</code>. Spawns <code>1..80</code> Hann-windowed grains/sec (<code>5..450 ms</code>, <code>-24..+24 st</code>, spray, reverse grains at <code>spray &gt; 0.55</code>), dispatching each grain to its own dedicated AFB16 hardware filter with scale-quantized locked cutoff.</td></tr><tr><td style="text-align:center">4</td><td style="text-align:left"><strong>Hybrid 8×8 Analog Thru-Zero FM</strong></td><td style="text-align:left">Filters <code>0..7</code> forced into analog self-oscillation (<code>res &gt;= 0.93</code>) at <code>Carrier × FM_Ratio</code>; their returned analog waveforms Thru-Zero FM/PM-modulate 8 carriers routed through Filters <code>8..15</code>, plus <code>1 kHz</code> Cutoff CV FM.</td></tr><tr><td style="text-align:center">5</td><td style="text-align:left"><strong>Diff SVF Morph (LP/BP/HP/Notch)</strong></td><td style="text-align:left">Subtracts PDC-aligned dry and neighbor filter taps (<code>HP = Dry - LP</code>, <code>BP = LP(ch) - 0.85 * LP(ch+1)</code>, <code>Notch = Dry - 0.75 * BP</code>) for continuous analog LP &rarr; BP &rarr; HP &rarr; Notch morphing despite LP-only hardware.</td></tr><tr><td style="text-align:center">6</td><td style="text-align:left"><strong>16-Tap Dub Feedback Comb Net</strong></td><td style="text-align:left">16 fractional-delay pitch-tuned comb lines (<code>period = f_s / (f_ch * 0.25)</code>) cross-coupled <code>F1 -&gt; F2 -&gt; ... -&gt; F16 -&gt; F1</code> through real analog filters and VCAs.</td></tr><tr><td style="text-align:center">7</td><td style="text-align:left"><strong>Free 20×18 Modular Pin Matrix</strong></td><td style="text-align:left">Clickable <code>20 Sources (InL, InR, Exciter, FM, F01..F16) × 18 Destinations (F01..F16, OutL, OutR)</code> patchbay. Pin states cycle: <code>Off (0)</code> &rarr; <code>Ruby Full (+1.0)</code> &rarr; <code>Copper Half (+0.5)</code> &rarr; <code>Cyan Invert (-1.0, 180° phase invert)</code>. Right-click clears pin.</td></tr></tbody></table></div>
+<h3 id="114-scales-exciters-64-parameters-16-factory-presets">11.4 Scales, Exciters, 64 Parameters &amp; 16 Factory Presets<a class="h-anchor" href="#114-scales-exciters-64-parameters-16-factory-presets" aria-label="Link to section">#</a></h3>
+<ul><li><strong>10 Tuning Scales (<code>KupferScaleMode</code>)</strong>: <code>Free Spread</code>, <code>12-TET Chromatic</code>, <code>Harmonic Series (1f..16f)</code>, <code>Odd Harmonics</code>, <code>Major 9th Voicing</code>, <code>Minor 11th Voicing</code>, <code>Fifths &amp; Octaves (3:2 = 7.01955 st)</code>, <code>5-Limit Just Intonation</code>, <code>Vowel Formants (A/E/I/O/U, 4 bands × 4 detuned voices morphed by SPREAD)</code>, <code>Bohlen-Pierce (13-step 3:1 tritave)</code>.</li><li><strong>5 Internal Exciters (<code>KupferExciterType</code>)</strong>: <code>External Input Only</code>, <code>PPG Wavetable Scan</code> (64-step phase-quantized &amp; 8-bit DAC tribute), <code>Analog Saw+Pulse+Sub</code>, <code>Pink Dust &amp; Modal Pings</code> (Paul-Kellet pink + velvet impulses), <code>6-Osc Shimmer Drone</code>.</li><li><strong>64 Automatable Parameters</strong>:<ul><li><code>0..7</code>: <code>Engine Mode</code>, <code>Hardware/Twin Mode</code>, <code>Master Cutoff (MIDI 16..124)</code>, <code>Spread/Morph (-24..+24 st)</code>, <code>Resonance (0..100%)</code>, <code>VCA Drive (0..+54 dB)</code>, <code>Slope (24 / Alt / 12 dB)</code>, <code>CV Glide</code></li><li><code>8..11</code>: <code>Tuning Scale</code>, <code>Root Note (C..B)</code>, <code>MIDI Keytrack</code>, <code>SVF Morph (LP-&gt;BP-&gt;HP-&gt;Notch)</code></li><li><code>12..17</code>: <code>Grain Density (1..80/s)</code>, <code>Grain Size (5..450 ms)</code>, <code>Grain Pitch (-24..+24 st)</code>, <code>Buffer Scrub</code>, <code>Grain Spray</code>, <code>Freeze Cloud</code></li><li><code>18..20</code>: <code>Hybrid FM Depth</code>, <code>FM Ratio (0.25x..8.0x)</code>, <code>Matrix Feedback</code></li><li><code>21..27</code>: <code>Internal Exciter</code>, <code>Exciter Level</code>, <code>Swirl LFO Rate (0.02..20 Hz)</code>, <code>Swirl LFO Depth</code>, <code>Env Attack</code>, <code>Env Decay</code>, <code>Env -&gt; Cutoff</code></li><li><code>28..31</code>: <code>Stereo Pan Spread</code>, <code>Dry/Wet Mix</code>, <code>Output Gain (-24..+12 dB)</code>, <code>Lock 16 Filters</code></li><li><code>32..47</code>: <code>Ch 01..16 Cutoff Semitone Trim (-24..+24 st)</code></li><li><code>48..63</code>: <code>Ch 01..16 Output Level &amp; Phase (-100%..+100%)</code></li></ul></li><li><strong>16 Showcase Presets</strong>: <code>01. Harmonic Overtone Cathedral</code>, <code>02. Kupfer Granular Filter Nebula</code>, <code>03. Stenzel 8x8 Analog Self-Osc FM</code>, <code>04. Poly-16 Pure Self-Oscillators</code>, <code>05. PPG Wave 2.3 Meets 16x AFB</code>, <code>06. 96dB Quad Cascade Messing Melt</code>, <code>07. 16-Pole Talking Vowel Choir</code>, <code>08. True Differential Analog HP/BP</code>, <code>09. 16-Tap Analog Dub Delay Matrix</code>, <code>10. Octave+12 Granular Ice Crystals</code>, <code>11. Minor 11th Modal Percussion Bank</code>, <code>12. Bohlen-Pierce Tritave Cross-FM</code>, <code>13. 20x18 Modular Cross-Feedback Web</code>, <code>14. Odd-Harmonic Hollow Tube Bank</code>, <code>15. Stereo Analog Bus Warmth &amp; Grit</code>, <code>16. 16-Filter 384dB Dispersion Line</code>.</li><li><strong>Direct2D Hardware UI (<code>1180×740</code>, 60 FPS)</strong>: Drag spectrum <code>X/Y</code> for Cutoff/Resonance (<code>Shift+Drag</code> for Spread/Vowel Morph); knobs support vertical drag, <code>Shift+Drag</code> fine trim, mouse wheel, and double-click reset; 16 bottom strips allow per-channel pitch trim drag + right-click cycle (<code>+100% -&gt; -100% Invert -&gt; Mute</code>); 24-note bottom ribbon + QWERTY piano (<code>A W S E D F T G Y H U J K O L P</code>).</li></ul>
+</section>
+<section class="wiki-section" id="12-windows-1011-installation-calibration-daw-setup-build-guide" data-title="12. Windows 10/11 Installation, Calibration, DAW Setup &amp; Build Guide">
+<h2>12. Windows 10/11 Installation, Calibration, DAW Setup &amp; Build Guide<a class="h-anchor" href="#12-windows-1011-installation-calibration-daw-setup-build-guide" aria-label="Link to section">#</a></h2>
+<h3 id="121-bind-usbvid_12e6pid_0012-to-winusb">12.1 Bind <code>USB\VID_12E6&amp;PID_0012</code> to WinUSB<a class="h-anchor" href="#121-bind-usbvid_12e6pid_0012-to-winusb" aria-label="Link to section">#</a></h3>
+<p>Connect the AFB16 directly to a <strong>USB 2.0 High-Speed</strong> or <strong>USB 3.x motherboard port</strong> (never an unpowered USB 1.1 hub):</p>
+<ul><li><strong>Option A — Secure Boot ON (Zadig, Recommended)</strong>: Run <a href="https://zadig.akeo.ie/" target="_blank" rel="noopener">Zadig</a> as Administrator &rarr; <strong>Options &rarr; List All Devices</strong> &rarr; select <strong>AFB16 (<code>12E6:0012</code>)</strong> &rarr; target <strong><code>WinUSB</code></strong> &rarr; <strong>Install Driver</strong>.</li><li><strong>Option B — Direct <code>.inf</code> Install</strong> (requires unsigned driver install / Test Signing):<div class="code-block"><div class="code-head"><span class="code-lang">POWERSHELL</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code>pnputil /add-driver &quot;C:\dev\AFB16\driver_x64\AFB16_WinUSB_x64.inf&quot; /install</code></pre></div></li></ul>
+<h3 id="122-install-dual-bitness-afb16dll-runtimes-control-panel-admin-powershell">12.2 Install Dual-Bitness <code>afb16.dll</code> Runtimes &amp; Control Panel (Admin PowerShell)<a class="h-anchor" href="#122-install-dual-bitness-afb16dll-runtimes-control-panel-admin-powershell" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">POWERSHELL</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code># 64-bit runtime (native 64-bit DAWs, KUPFER VST3/VST2/Standalone, x64 CLI)
+Copy-Item &quot;C:\dev\AFB16\driver_x64\bin\x64\afb16.dll&quot; &quot;C:\Windows\System32\afb16.dll&quot; -Force
+
+# 32-bit runtime + original 2003 Control Panel (bridged ROT, Messing, PPG Red, afb16.cpl)
+Copy-Item &quot;C:\dev\AFB16\driver_x64\bin\x86\afb16.dll&quot; &quot;C:\Windows\SysWOW64\afb16.dll&quot; -Force
+Copy-Item &quot;C:\dev\AFB16\waldorf_official\System\System\afb_driver\afb_driver\afb16.cpl&quot; &quot;C:\Windows\SysWOW64\afb16.cpl&quot; -Force</code></pre></div>
+<h3 id="123-verify-warm-up-calibrate-tune">12.3 Verify, Warm Up, Calibrate &amp; Tune<a class="h-anchor" href="#123-verify-warm-up-calibrate-tune" aria-label="Link to section">#</a></h3>
+<p>Warm up the analog filter SIMMs for <strong>10–15 minutes</strong>, then verify and tune:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">POWERSHELL</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code># Diagnostic &amp; stereo test sweep
+C:\dev\AFB16\driver_x64\bin\x64\afb16_tool.exe
+
+# CLI calibration &amp; 7-point self-oscillation tuning
+C:\dev\AFB16\driver_x64\bin\x64\afb16_tool.exe --calibrate
+C:\dev\AFB16\driver_x64\bin\x64\afb16_tool.exe --tune
+
+# Original 2003 Waldorf Control Panel GUI on 64-bit Windows
+C:\Windows\SysWOW64\control.exe &quot;C:\Windows\SysWOW64\afb16.cpl&quot;</code></pre></div>
+<h3 id="124-daw-plug-in-installation">12.4 DAW Plug-In Installation<a class="h-anchor" href="#124-daw-plug-in-installation" aria-label="Link to section">#</a></h3>
+<ul><li><strong>KUPFER VST3</strong>: Copy <code>C:\dev\AFB16\plugin_kupfer\bin\VST3_Bundle\Waldorf_AFB16_Kupfer.vst3</code> into <code>C:\Program Files\Common Files\VST3\</code>.</li><li><strong>KUPFER VST2</strong>: Copy <code>C:\dev\AFB16\plugin_kupfer\bin\Waldorf_AFB16_Kupfer_VST2_x64.dll</code> into your 64-bit VST2 directory.</li><li><strong>2003 Waldorf VSTs</strong> (<code>rot.dll</code>, <code>messing.dll</code>, <code>PPG red.dll</code> + <code>PPG Red Banks/</code>):<ul><li><strong>REAPER (x64)</strong>: Add <code>C:\dev\AFB16\plugins_unpacked</code> directly—REAPER&#x27;s native x86 bridge works out of the box with PDC enabled.</li><li><strong>Cubase / Nuendo / Ableton Live / Bitwig / FL Studio (x64)</strong>: Wrap with <strong>jBridge</strong> (<code>x86 -&gt; x64</code>). All bridged 32-bit and native 64-bit instances share the 16 filters seamlessly via <code>Local\WaldorfAFB16_WinUSB_v2</code>.</li></ul></li></ul>
+<h3 id="125-rebuilding-everything-from-source-visual-studio-2022">12.5 Rebuilding Everything from Source (Visual Studio 2022)<a class="h-anchor" href="#125-rebuilding-everything-from-source-visual-studio-2022" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">POWERSHELL</span><button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div><pre><code># Rebuild x64 + x86 WinUSB afb16.dll &amp; afb16_tool.exe
+C:\dev\AFB16\driver_x64\build_all.bat
+
+# Rebuild KUPFER VST3, VST2, and Standalone (.exe)
+C:\dev\AFB16\plugin_kupfer\build_plugin.bat</code></pre></div>
+<p>CMake alternatives: <code>cmake -S C:\dev\AFB16\driver_x64 -B build_drv -A x64</code> and <code>cmake -S C:\dev\AFB16\plugin_kupfer -B build_kupfer -A x64</code>.</p>
+</section>
+<section class="wiki-section" id="13-engineering-audit-parity-status-known-gaps-tail-risks" data-title="13. Engineering Audit: Parity Status, Known Gaps &amp; Tail Risks">
+<h2>13. Engineering Audit: Parity Status, Known Gaps &amp; Tail Risks<a class="h-anchor" href="#13-engineering-audit-parity-status-known-gaps-tail-risks" aria-label="Link to section">#</a></h2>
+<p>High-signal code audit of <a href="../driver_x64/src/afb16_winusb.c"> PH0 </a> and <a href="../plugin_kupfer/src/kupfer_dsp.cpp"> PH1 </a> against the reverse-engineered 2003 runtime reveals several subtle implementation gaps worth tracking before relying on edge-case hardware flows:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Area</th><th style="text-align:left">Current Behavior in Modern Codebase</th><th style="text-align:left">Parity Gap / Tail Risk</th><th style="text-align:left">Recommended Fix</th></tr></thead><tbody><tr><td style="text-align:left"><strong><code>AFB_Calibrate()</code> in <code>afb16_winusb.c</code></strong> (<code>L1494–1505</code>)</td><td style="text-align:left">Sets <code>AFB_CTRL_TUNE_MODE \| AFB_CTRL_CAL_MODE</code> and re-latches existing <code>trimPotA</code>/<code>trimPotB</code> 16 times over ~1.9 s without measuring or updating trimpot bytes.</td><td style="text-align:left"><strong>Active convergence is stubbed</strong>—it exercises the calibration frame mode and saves existing trimpots, but does not measure ADC DC offset/amplitude to adjust <code>trimPotA</code>/<code>trimPotB</code>.</td><td style="text-align:left">Measure returned ADC DC offset and triangle-wave peak-to-peak amplitude during <code>CAL_MODE</code> and binary-search <code>trimPotA</code>/<code>trimPotB</code> per channel.</td></tr><tr><td style="text-align:left"><strong><code>AFB_UploadFirmware()</code> in <code>afb16_winusb.c</code></strong> (<code>L1383–1434</code>)</td><td style="text-align:left">Opens a second handle to the WinUSB device and sends the raw <code>.afb</code> buffer over Pipe 0 without pausing the active <code>afb_winusb_pump_thread</code>, and omits the <code>Debug &amp; 4</code> serial-stamping / <code>0x1611</code> checksum logic.</td><td style="text-align:left"><strong>High tail risk</strong>: Concurrent WinUSB Isoch pipe writes while the pump thread is streaming can fail or corrupt a firmware flash!</td><td style="text-align:left">Stop/quiesce the Isoch pump across all processes (or require exclusive pump lock), validate <code>.afb</code> word count &amp; <code>0x1611</code> checksum before flashing, and never flash while streaming audio.</td></tr><tr><td style="text-align:left"><strong>Per-Block <code>AFBParamEvent</code> Queue in <code>afb16_winusb.c</code></strong> (<code>L531–540</code>, <code>L1122–1130</code>)</td><td style="text-align:left"><code>AFBSetFilterParameters()</code> appends events to <code>f-&gt;events[]</code>, but <code>afb_pack_out_frame()</code> reads <code>f-&gt;targetPitch</code>/<code>resonance</code>/<code>drive</code> directly and <code>AFBProcess()</code> clears <code>f-&gt;eventCount = 0</code>.</td><td style="text-align:left">Sample-accurate intra-block <code>deltaFrames</code> stepping is collapsed to block-rate (1 ms USB frame rate still applies on hardware).</td><td style="text-align:left">Drain <code>f-&gt;events[]</code> against elapsed 44.1 kHz sample count inside <code>afb_pack_out_frame()</code> for sub-block automation accuracy.</td></tr><tr><td style="text-align:left"><strong>SRC Filter Kernel in <code>afb16_winusb.c</code></strong> (<code>L1154–1161</code>)</td><td style="text-align:left">Uses 4-point Catmull-Rom cubic Hermite interpolation instead of 2003 <code>afb16.dll</code>&#x27;s polyphase windowed-sinc kernel.</td><td style="text-align:left">At <code>88.2 / 96 / 192 kHz</code>, cubic interpolation has weaker stopband rejection than polyphase sinc; zero impact at <code>44.1 kHz</code> (direct bypass).</td><td style="text-align:left">Replace with a 16-to-32-tap Kaiser-windowed polyphase sinc resampler if running high-SR sessions heavily.</td></tr><tr><td style="text-align:left"><strong>Hardware Single-Pass vs Multi-Pass Series Feedback in <code>kupfer_dsp.cpp</code></strong> (<code>L1087–1103</code>, <code>L1185–1190</code>)</td><td style="text-align:left">Stage 1 reads <code>m_prevFilterOut[ch]</code> from the prior block&#x27;s <code>m_chOutBuf</code> rather than running sequential hardware round-trips inside one block.</td><td style="text-align:left">In <code>ENGINE_SERIES_CASCADE</code> with real hardware, each cascaded stage adds <code>1 block</code> (plus hardware latency) of inter-stage delay; <code>m_reportedLatencySamples</code> multiplies <code>m_hwSinglePassLatency * passDepth</code> while dry alignment uses <code>m_reportedLatencySamples</code>.</td><td style="text-align:left">Verify exact stage-to-stage sample alignment against live AFB16 hardware loopback with an impulse test.</td></tr><tr><td style="text-align:left"><strong>Voice-Steal Fadeout on Stolen Filter</strong> (<code>afb16_winusb.c</code> <code>L1183–1190</code>)</td><td style="text-align:left">Scales incoming <code>in[i]</code> by a linear ramp (<code>* 0.25f</code>) when <code>stolenFlag</code> is set rather than fading out the shadow filter&#x27;s actual ADC tail.</td><td style="text-align:left">Minor timbral jump during voice stealing compared to 2003&#x27;s shadow <code>StolenFadeoutFilter[16]</code> slots.</td><td style="text-align:left">Snapshot the last <code>rxRing</code> tail on steal and ramp it down cleanly.</td></tr></tbody></table></div>
+</section>
+<section class="wiki-section" id="14-complete-archival-binary-inventory" data-title="14. Complete Archival &amp; Binary Inventory">
+<h2>14. Complete Archival &amp; Binary Inventory<a class="h-anchor" href="#14-complete-archival-binary-inventory" aria-label="Link to section">#</a></h2>
+<h3 id="141-compiled-binaries-pe-metadata-sha-256-prefixes">14.1 Compiled Binaries (PE Metadata &amp; SHA-256 Prefixes)<a class="h-anchor" href="#141-compiled-binaries-pe-metadata-sha-256-prefixes" aria-label="Link to section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">File</th><th style="text-align:right">Size</th><th style="text-align:center">Arch</th><th style="text-align:left">PE Timestamp (UTC)</th><th style="text-align:center">SHA-256 (12)</th><th style="text-align:left">Role</th></tr></thead><tbody><tr><td style="text-align:left"><code>waldorf_official/.../AFB16usb.sys</code></td><td style="text-align:right"><code>29,056 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2003-07-18 11:04</code></td><td style="text-align:center"><code>963f05b07ef0</code></td><td style="text-align:left">Original 32-bit WDM kernel driver (v1.1.1.1)</td></tr><tr><td style="text-align:left"><code>waldorf_official/.../afb16.dll</code></td><td style="text-align:right"><code>106,496 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2003-07-18 11:06</code></td><td style="text-align:center"><code>e718b767d9f3</code></td><td style="text-align:left">Original 32-bit API runtime (v0.2)</td></tr><tr><td style="text-align:left"><code>waldorf_official/.../afb16.cpl</code></td><td style="text-align:right"><code>507,904 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2003-07-18 11:07</code></td><td style="text-align:center"><code>6c554cf51ab1</code></td><td style="text-align:left">Original Control Panel applet (works on Win10/11 with x86 WinUSB DLL)</td></tr><tr><td style="text-align:left"><code>plugins_unpacked/rot.dll</code></td><td style="text-align:right"><code>2,060,288 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2003-09-13 01:54</code></td><td style="text-align:center"><code>ed37c415cb08</code></td><td style="text-align:left">Waldorf ROT Analog Filter Step Sequencer VST2</td></tr><tr><td style="text-align:left"><code>plugins_unpacked/PPG red.dll</code></td><td style="text-align:right"><code>6,008,832 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2003-09-13 01:56</code></td><td style="text-align:center"><code>81053c3abbfc</code></td><td style="text-align:left">Waldorf PPG Red v1.21 Wavetable VSTi</td></tr><tr><td style="text-align:left"><code>plugins_unpacked/messing.dll</code></td><td style="text-align:right"><code>4,079,616 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2003-09-13 01:58</code></td><td style="text-align:center"><code>23c1bc137f06</code></td><td style="text-align:left">Waldorf Messing v1.0 Analog Overdrive VST2</td></tr><tr><td style="text-align:left"><code>driver_x64/bin/x64/afb16.dll</code></td><td style="text-align:right"><code>178,688 B</code></td><td style="text-align:center">x64</td><td style="text-align:left"><code>2026-12-02 20:32</code></td><td style="text-align:center"><code>e604460ffbce</code></td><td style="text-align:left">Modern 64-bit WinUSB runtime (<code>System32\afb16.dll</code>)</td></tr><tr><td style="text-align:left"><code>driver_x64/bin/x86/afb16.dll</code></td><td style="text-align:right"><code>143,360 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2026-12-02 20:32</code></td><td style="text-align:center"><code>94550f026db9</code></td><td style="text-align:left">Modern 32-bit WinUSB runtime (<code>SysWOW64\afb16.dll</code>)</td></tr><tr><td style="text-align:left"><code>driver_x64/bin/x64/afb16_tool.exe</code></td><td style="text-align:right"><code>153,600 B</code></td><td style="text-align:center">x64</td><td style="text-align:left"><code>2026-12-02 20:32</code></td><td style="text-align:center"><code>a271249c8d2c</code></td><td style="text-align:left">64-bit CLI diagnostic / calibrate / tune tool</td></tr><tr><td style="text-align:left"><code>driver_x64/bin/x86/afb16_tool.exe</code></td><td style="text-align:right"><code>142,848 B</code></td><td style="text-align:center">x86</td><td style="text-align:left"><code>2026-12-02 20:32</code></td><td style="text-align:center"><code>f061e887a923</code></td><td style="text-align:left">32-bit CLI diagnostic / calibrate / tune tool</td></tr><tr><td style="text-align:left"><code>plugin_kupfer/bin/Waldorf_AFB16_Kupfer.vst3</code></td><td style="text-align:right"><code>274,432 B</code></td><td style="text-align:center">x64</td><td style="text-align:left"><code>2026-12-02 21:25</code></td><td style="text-align:center"><code>7c496a7f3ee4</code></td><td style="text-align:left">KUPFER 64-bit VST 3.7 plug-in (also in <code>VST3_Bundle/</code>)</td></tr><tr><td style="text-align:left"><code>plugin_kupfer/bin/Waldorf_AFB16_Kupfer_VST2_x64.dll</code></td><td style="text-align:right"><code>267,264 B</code></td><td style="text-align:center">x64</td><td style="text-align:left"><code>2026-12-02 21:25</code></td><td style="text-align:center"><code>7cbe98d936c8</code></td><td style="text-align:left">KUPFER 64-bit VST 2.4 plug-in</td></tr><tr><td style="text-align:left"><code>plugin_kupfer/bin/AFB16_Kupfer_Standalone.exe</code></td><td style="text-align:right"><code>267,776 B</code></td><td style="text-align:center">x64</td><td style="text-align:left"><code>2026-12-02 21:25</code></td><td style="text-align:center"><code>ed439ee7c7bf</code></td><td style="text-align:left">KUPFER Standalone desktop synth/FX workstation</td></tr></tbody></table></div>
+<h3 id="142-source-documentation-media-map">14.2 Source, Documentation &amp; Media Map<a class="h-anchor" href="#142-source-documentation-media-map" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Compendium &amp; Technical Docs</strong>: <code>docs/AFB16_Compendium.md</code> (this file), <code>docs/AFB16_Compendium_Wiki.html</code> (interactive standalone HTML wiki), <code>docs/AFB16_Technical_Manual.md</code>, <code>driver_x64/README_x64_Driver.md</code>, <code>sdk/AFB16_SDK_Reference.md</code>, <code>plugin_kupfer/README_Kupfer_Plugin.md</code>.</li><li><strong>Reconstructed SDK</strong>: <code>sdk/include/afbsdk.h</code>, <code>sdk/src/afblib.c</code>, <code>sdk/examples/afb_vst_example.c</code>.</li><li><strong>Modern WinUSB Driver</strong>: <code>driver_x64/AFB16_WinUSB_x64.inf</code>, <code>driver_x64/src/afb16_winusb.c</code>, <code>driver_x64/src/afb16.def</code>, <code>driver_x64/CMakeLists.txt</code>, <code>driver_x64/build_all.bat</code>.</li><li><strong>KUPFER Source</strong>: <code>plugin_kupfer/src/{kupfer_params.h, kupfer_dsp.h, kupfer_dsp.cpp, kupfer_gui.h, kupfer_gui.cpp, kupfer_vst3.cpp, kupfer_vst2.cpp, kupfer_standalone.cpp}</code>, <code>CMakeLists.txt</code>, <code>build_plugin.bat</code>.</li><li><strong>Official Waldorf Archives</strong> (<code>waldorf_official/</code>): English &amp; German PDF manuals (<code>afb_manual_english.pdf</code>, <code>afb_manual_deutsch.pdf</code>, <code>messing_manual_eng.pdf</code>), high-res press &amp; <code>REV 1.4</code> PCB photos (<code>afb_board.tif</code>, <code>afb_rendering.jpg</code>, <code>afb_logo.jpg</code>), original <code>afb_driver.zip</code> and <code>afb_plugins.zip</code> (<code>afb_plugins.exe</code>, <code>messing_premanual.txt</code>, <code>afb_plugins_chnglog.txt</code>, <code>readme.txt</code>).</li></ul>
+</section>
+  </main>
+</div>
+
+<script>
+// === Theme toggle ===
+(function initTheme() {
+  const saved = localStorage.getItem('afb16_wiki_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').textContent = saved === 'dark' ? 'Light' : 'Dark';
+})();
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('afb16_wiki_theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? 'Light' : 'Dark';
+}
+
+// === Copy buttons ===
+function copyCode(btn) {
+  const code = btn.closest('.code-block').querySelector('pre code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+  });
+}
+
+// === Interactive USB Wire Frame Inspector ===
+const FRAME_DATA = {
+  out: [
+    { off: '+0x000', sz: '2 B', name: 'Sync', desc: '<code>uint16_t</code> Frame Sync: <code>0xAFB0 | (frameIdx &amp; 7)</code> &rarr; cycles <code>0xAFB0 .. 0xAFB7</code>.' },
+    { off: '+0x002', sz: '2 B', name: 'Samples', desc: '<code>uint16_t</code> Frame PCM count: <code>44 (0x002C)</code> or <code>45 (0x002D)</code> governed by the 44.1 kHz FIFO PLL (nominal accumulator <code>900</code>).' },
+    { off: '+0x004', sz: '2 B', name: 'SlopeMask', desc: '<code>uint16_t</code> 16-bit hardware slope relay/switch mask: bit <code>ch = 0</code> selects <strong>24 dB/oct</strong> (4-pole); bit <code>ch = 1</code> selects <strong>12 dB/oct</strong> (2-pole).' },
+    { off: '+0x006', sz: '2 B', name: 'Reserved', desc: '<code>uint16_t</code> Reserved header word, always <code>0x0000</code>.' },
+    { off: '+0x008', sz: '2 B', name: 'CtrlMode', desc: '<code>uint16_t</code> Control flags: <code>0x0000</code> normal audio, <code>0x0001</code> self-osc tuning, <code>0x0003</code> trimpot cal triangle, <code>0x0007</code> latch 20 packed trimpot words in Ch0 PCM.' },
+    { off: '+0x00A..+0x629', sz: '1,568 B', name: '16 × Ch Blocks (98 B)', desc: '16 channel blocks (<code>ch = 0..15</code>, stride <code>0x62</code>): <code>+0x00</code> tag <code>0xDA00+ch</code>, <code>+0x02</code> Cutoff DAC, <code>+0x04</code> Resonance DAC, <code>+0x06</code> Drive VCA DAC, <code>+0x08..+0x61</code> <code>int16_t[45]</code> PCM samples. When <code>(CtrlMode &amp; 6)==6</code>, Ch0 <code>+0x08..+0x2F</code> carries <code>20 × uint16_t</code> 10-bit serial trimpot words.' },
+    { off: '+0x62A', sz: '2 B', name: 'Trailer', desc: '<code>uint16_t</code> Fixed End-of-Frame sentinel: <code>0xDEAD</code>. Total frame length = <code>1,580 B (0x62C)</code> across 8 HS microframes.' }
+  ],
+  in: [
+    { off: '+0x000', sz: '96 B', name: 'Ch 00 ADC', desc: 'Channel 0 sub-block (stride <code>0x60</code>): <code>+0x00</code> sync <code>0xAC00/0xAD00</code>, <code>+0x02</code> status, <code>+0x04</code> valid sample count (44/45), <code>+0x06..+0x5F</code> <code>int16_t[45]</code> returned analog ADC PCM.' },
+    { off: '+0x060', sz: '96 B', name: 'Ch 01 + FIFO', desc: 'Channel 1 sub-block. On every 256th frame (<code>(frameIdx &amp; 0xFF) == 0</code>), when <code>+0x060 &amp; 0x7F0F == 0x2D03</code>, word <code>+0x062</code> reports live hardware FIFO depth &rarr; host scales <code>×1.25</code> and clamps to <code>[836, 990]</code>.' },
+    { off: '+0x0C0..+0x5FF', sz: '1,344 B', name: 'Ch 02..15 ADC (14 × 96 B)', desc: '14 remaining contiguous <code>96</code>-byte ADC channel blocks. Validated via <code>(hdr &amp; 0xFE00) == 0xAC00</code> with destination channel <code>hdr &amp; 0x0F</code>. Total IN frame = <code>1,536 B (0x600)</code> = 8 microframes × <code>192 B</code>.' }
+  ]
+};
+
+let activeFrameType = 'out';
+function selectFrameType(type) {
+  activeFrameType = type;
+  document.getElementById('btnOutFrame').classList.toggle('active', type === 'out');
+  document.getElementById('btnInFrame').classList.toggle('active', type === 'in');
+  renderFrameMap(0);
+}
+function renderFrameMap(selIdx) {
+  const segs = FRAME_DATA[activeFrameType];
+  const bar = document.getElementById('frameMapBar');
+  bar.innerHTML = segs.map((s, idx) =>
+    `<button type="button" class="frame-seg ${idx === selIdx ? 'active' : ''}" onclick="renderFrameMap(${idx})">` +
+    `<span class="f-off">${s.off} (${s.sz})</span><strong>${s.name}</strong></button>`
+  ).join('');
+  const cur = segs[selIdx];
+  document.getElementById('frameDetail').innerHTML = `<strong>${cur.name}</strong> (${cur.off}, ${cur.sz}): ${cur.desc}`;
+}
+selectFrameType('out');
+
+// === Interactive DAC & PDC Calculator ===
+const FACTORY_DAC = [0x0000, 0x0000, 0x1128, 0x25A2, 0x3A1C, 0x4E96, 0x6310, 0x778A, 0x8C04, 0xA07E, 0xB4F8, 0xC972];
+function hex4(v) { return '0x' + Math.max(0, Math.min(65535, Math.round(v))).toString(16).toUpperCase().padStart(4, '0'); }
+function updateCalc() {
+  const midi = parseFloat(document.getElementById('rngMidi').value);
+  const res  = parseFloat(document.getElementById('rngRes').value);
+  const drv  = parseFloat(document.getElementById('rngDrive').value);
+  const sr   = parseFloat(document.getElementById('selSr').value);
+  const blk  = parseInt(document.getElementById('selBlk').value, 10);
+  const lat  = parseInt(document.getElementById('numLat').value, 10) || 64;
+
+  const hz = 440.0 * Math.pow(2.0, (midi - 69.0) / 12.0);
+  document.getElementById('lblMidi').textContent = midi.toFixed(1);
+  document.getElementById('lblHz').textContent = hz >= 1000 ? (hz / 1000).toFixed(2) + ' kHz' : hz.toFixed(1) + ' Hz';
+  document.getElementById('lblRes').textContent = res.toFixed(2);
+  document.getElementById('lblDrive').textContent = drv.toFixed(2);
+  document.getElementById('lblDriveDb').textContent = '+' + (drv * 54).toFixed(1) + ' dB';
+
+  // 12-point piecewise-linear cutoff DAC
+  const pos = (midi - 21.0) / 16.0 + 2.0;
+  let cutDac;
+  if (pos <= 0) cutDac = FACTORY_DAC[0];
+  else if (pos >= 11) cutDac = FACTORY_DAC[11];
+  else {
+    const idx = Math.floor(pos);
+    const f = pos - idx;
+    cutDac = FACTORY_DAC[idx] + (FACTORY_DAC[idx + 1] - FACTORY_DAC[idx]) * f;
+  }
+
+  // Two-slope resonance DAC
+  const resDac = (res < 0.893)
+    ? (res / 0.893) * 0.78 * 65535.0
+    : (0.78 + ((res - 0.893) / 0.107) * 0.22) * 65535.0;
+
+  // Quartic VCA drive DAC
+  const drvDac = (Math.pow(drv, 4) * 0.84 + 0.148) * 65536.0;
+
+  // Exact AFBGetLatency()
+  const ratio = 44100.0 / sr;
+  const lat44k = blk * ratio * 2.0 + Math.floor(lat / 2) * 88.2 + 160.0;
+  const pdc = Math.floor(lat44k / ratio);
+  const pdcMs = (pdc / sr) * 1000.0;
+
+  document.getElementById('outCutDac').textContent = hex4(cutDac);
+  document.getElementById('outCutDec').textContent = Math.round(cutDac).toLocaleString();
+  document.getElementById('outResDac').textContent = hex4(resDac);
+  document.getElementById('outResNote').textContent = res >= 0.82 ? 'Self-Oscillating' : (res >= 0.75 ? 'Onset Zone' : 'Linear');
+  document.getElementById('outDrvDac').textContent = hex4(drvDac);
+  document.getElementById('outDrvNote').textContent = drv < 0.02 ? 'Unity (0 dB)' : (drv < 0.45 ? 'Soft Warmth' : (drv < 0.85 ? 'Overdrive' : 'Meltdown'));
+  document.getElementById('outPdc').textContent = pdc.toLocaleString() + ' smp';
+  document.getElementById('outPdcMs').textContent = pdcMs.toFixed(1) + ' ms @ ' + (sr / 1000) + 'k';
+}
+updateCalc();
+
+// === Instant Full-Text Search with Highlight & Jump ===
+const searchInput = document.getElementById('wikiSearch');
+const searchMeta = document.getElementById('searchMeta');
+const searchCount = document.getElementById('searchCount');
+const contentEl = document.getElementById('wikiContent');
+let hits = [];
+let hitIdx = -1;
+
+function clearHits() {
+  contentEl.querySelectorAll('mark.wiki-hit').forEach(m => {
+    const parent = m.parentNode;
+    parent.replaceChild(document.createTextNode(m.textContent), m);
+    parent.normalize();
+  });
+  hits = [];
+  hitIdx = -1;
+}
+
+function runSearch(q) {
+  clearHits();
+  const term = q.trim();
+  if (term.length < 2) {
+    searchMeta.classList.remove('visible');
+    return;
+  }
+  const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const walker = document.createTreeWalker(contentEl, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = node.parentElement;
+      if (!p || p.closest('.lab-section') || ['SCRIPT', 'STYLE', 'BUTTON', 'INPUT', 'SELECT'].includes(p.tagName)) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+
+  nodes.forEach(textNode => {
+    const val = textNode.nodeValue;
+    if (!re.test(val)) return;
+    re.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0, m;
+    while ((m = re.exec(val)) !== null) {
+      if (m.index > last) frag.appendChild(document.createTextNode(val.slice(last, m.index)));
+      const mark = document.createElement('mark');
+      mark.className = 'wiki-hit';
+      mark.textContent = m[0];
+      frag.appendChild(mark);
+      hits.push(mark);
+      last = m.index + m[0].length;
+    }
+    if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+    textNode.parentNode.replaceChild(frag, textNode);
+  });
+
+  searchMeta.classList.add('visible');
+  if (hits.length > 0) {
+    hitIdx = 0;
+    focusHit();
+  } else {
+    searchCount.textContent = '0 matches';
+  }
+}
+
+function focusHit() {
+  hits.forEach(h => h.classList.remove('current'));
+  if (hitIdx >= 0 && hitIdx < hits.length) {
+    hits[hitIdx].classList.add('current');
+    hits[hitIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    searchCount.textContent = `${hitIdx + 1} / ${hits.length} matches`;
+  }
+}
+function stepHit(delta) {
+  if (!hits.length) return;
+  hitIdx = (hitIdx + delta + hits.length) % hits.length;
+  focusHit();
+}
+
+let searchTimer = null;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => runSearch(searchInput.value), 160);
+});
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); stepHit(e.shiftKey ? -1 : 1); }
+  if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+});
+
+// === Sidebar ScrollSpy ===
+const sections = Array.from(document.querySelectorAll('section.wiki-section'));
+const tocLinks = new Map();
+document.querySelectorAll('.toc-main').forEach(a => tocLinks.set(a.getAttribute('href').slice(1), a));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocLinks.forEach(el => el.classList.remove('active'));
+      const active = tocLinks.get(entry.target.id);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-12% 0px -78% 0px' });
+sections.forEach(s => obs.observe(s));
+
+// Close mobile drawer on link click
+document.querySelectorAll('#sidebar a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
+});
+</script>
+</body>
+</html>
