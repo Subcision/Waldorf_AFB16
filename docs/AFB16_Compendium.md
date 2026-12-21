@@ -630,8 +630,8 @@ High-signal code audit of [`driver_x64/src/afb16_winusb.c`](../driver_x64/src/af
 
 ### 14.2 Source, Documentation & Media Map
 
-- **Compendium & Technical Docs**: `docs/AFB16_Compendium.md` (this file), `docs/AFB16_Compendium_Wiki.html` (interactive standalone HTML wiki), `docs/AFB16_Technical_Manual.md`, `driver_x64/README_x64_Driver.md`, `sdk/AFB16_SDK_Reference.md`, `plugin_kupfer/README_Kupfer_Plugin.md`.
+- **Compendium & Technical Docs**: `docs/AFB16_Compendium.md` (this file), `docs/AFB16_Compendium_Wiki.html` (interactive standalone HTML wiki), `docs/build_wiki.py` (wiki generator), `docs/AFB16_Technical_Manual.md`, `driver_x64/README_x64_Driver.md`, `sdk/AFB16_SDK_Reference.md`, `plugin_kupfer/README_Kupfer_Plugin.md`.
 - **Reconstructed SDK**: `sdk/include/afbsdk.h`, `sdk/src/afblib.c`, `sdk/examples/afb_vst_example.c`.
 - **Modern WinUSB Driver**: `driver_x64/AFB16_WinUSB_x64.inf`, `driver_x64/src/afb16_winusb.c`, `driver_x64/src/afb16.def`, `driver_x64/CMakeLists.txt`, `driver_x64/build_all.bat`.
 - **KUPFER Source**: `plugin_kupfer/src/{kupfer_params.h, kupfer_dsp.h, kupfer_dsp.cpp, kupfer_gui.h, kupfer_gui.cpp, kupfer_vst3.cpp, kupfer_vst2.cpp, kupfer_standalone.cpp}`, `CMakeLists.txt`, `build_plugin.bat`.
-- **Official Waldorf Archives** (`waldorf_official/`): English & German PDF manuals (`afb_manual_english.pdf`, `afb_manual_deutsch.pdf`, `messing_manual_eng.pdf`), high-res press & `REV 1.4` PCB photos (`afb_board.tif`, `afb_rendering.jpg`, `afb_logo.jpg`), original `afb_driver.zip` and `afb_plugins.zip` (`afb_plugins.exe`, `messing_premanual.txt`, `afb_plugins_chnglog.txt`, `readme.txt`).
+- **Official Waldorf Archives** (`waldorf_official/`): English & German PDF manuals (`afb_manual_english.pdf`, `afb_manual_deutsch.pdf`, `messing_manual_eng.pdf`), high-res press & `REV 1.4` PCB photos (`afb_board.tif`, `afb_rendering.jpg`, `afb_logo.jpg`), original `afb_driver.zip` (`AFB16usb.sys`, `AFB16usb.inf`, `afb16.dll`, `afb16.cpl`, `readme.txt`) and `afb_plugins.zip` (`afb_plugins.exe`, `messing_premanual.txt`, `afb_plugins_chnglog.txt`, `read_me.txt`, `lies_mich.txt`).

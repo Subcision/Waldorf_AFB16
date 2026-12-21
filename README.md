@@ -52,8 +52,8 @@ Extracted byte-perfectly from the MindVision Installer VISE `afb_plugins.exe` ar
 ---
 
 ### 5. [`waldorf_official/`](waldorf_official) — Original Surviving Waldorf Archives & Manuals
-- [`afb_manual_english.pdf`](waldorf_official/Documentation_EN/Documentation_EN/afb_manual_english.pdf) & [`afb_manual_deutsch.pdf`](waldorf_official/Documentation_DE/Documentation%20DE/afb_manual_deutsch.pdf) — Official AFB16 Owner's Manuals
-- [`messing_manual_eng.pdf`](waldorf_official/Documentation_EN/Documentation_EN/messing_manual_eng.pdf) — Official Waldorf Messing Analog Overdrive Manual
+- [`afb_manual_english.pdf`](waldorf_official/Documentation_EN/Documentation%20EN/afb_manual_english.pdf) & [`afb_manual_deutsch.pdf`](waldorf_official/Documentation_DE/Documentation%20DE/afb_manual_deutsch.pdf) — Official AFB16 Owner's Manuals
+- [`messing_manual_eng.pdf`](waldorf_official/Documentation_EN/Documentation%20EN/messing_manual_eng.pdf) — Official Waldorf Messing Analog Overdrive Manual
 - [`afb_board.tif`](waldorf_official/Photos/Photos/afb_board.tif), [`afb_rendering.jpg`](waldorf_official/Photos/Photos/afb_rendering.jpg), [`afb_logo.jpg`](waldorf_official/Photos/Photos/afb_logo.jpg) — High-resolution internal `REV 1.4` PCB photograph & press imagery
 - [`System/System/afb_driver/afb_driver/`](waldorf_official/System/System/afb_driver/afb_driver) — Original 32-bit WDM driver (`AFB16usb.sys` v1.1.1.1, `AFB16usb.inf`, `afb16.dll`, `afb16.cpl`)
 - [`System/System/afb_plugins/afb_plugins/`](waldorf_official/System/System/afb_plugins/afb_plugins) — Original `afb_plugins.exe` installer & release notes

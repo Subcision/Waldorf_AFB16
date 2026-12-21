@@ -32,9 +32,31 @@ def slugify(text: str) -> str:
 def render_math_html(expr: str) -> str:
     """Lightweight offline LaTeX-to-HTML formatter for the compendium's equations."""
     s = expr.strip()
+
+    # Piecewise cases block MUST be parsed before HTML entity substitutions
+    # (e.g. \cdot -> &middot;), otherwise splitting on '&' corrupts entities.
+    if r"\begin{cases}" in s:
+        inner = re.search(r"\\begin\{cases\}(.*?)\\end\{cases\}", s, re.S)
+        if inner:
+            rows = re.split(r"\\\\(?:\[\d+pt\])?", inner.group(1).strip())
+            html_rows = []
+            for row in rows:
+                parts = [p.strip() for p in re.split(r"(?<!\\)&", row)]
+                lhs = render_math_html(parts[0]) if parts else ""
+                rhs = render_math_html(parts[1]) if len(parts) > 1 else ""
+                html_rows.append(f"<tr><td>{lhs}</td><td class='case-cond'>{rhs}</td></tr>")
+            table = "<table class='math-cases'>" + "".join(html_rows) + "</table>"
+            prefix = s[: inner.start()].strip()
+            suffix = s[inner.end() :].strip()
+            tail = f" {render_math_html(suffix)}" if suffix else ""
+            return f"{render_math_html(prefix)} <span class='math-brace'>{{</span>{table}{tail}"
+
+    # Escape raw HTML angle brackets (e.g. r < 0.893) before emitting tags
+    s = s.replace("<", "&lt;").replace(">", "&gt;")
     s = s.replace(r"\left\lfloor", "&lfloor;").replace(r"\right\rfloor", "&rfloor;")
     s = s.replace(r"\lfloor", "&lfloor;").replace(r"\rfloor", "&rfloor;")
     s = s.replace(r"\left(", "(").replace(r"\right)", ")")
+    s = s.replace(r"\qquad", "&emsp;&emsp;").replace(r"\quad", "&emsp;")
     s = s.replace(r"\cdot", "&middot;").replace(r"\approx", "&asymp;")
     s = s.replace(r"\ge", "&ge;").replace(r"\le", "&le;")
     s = s.replace(r"\in", "&isin;").replace(r"\dots", "&hellip;")
@@ -43,21 +65,6 @@ def render_math_html(expr: str) -> str:
     s = re.sub(r"\\text\{([^}]*)\}", r"<span class='math-txt'>\1</span>", s)
     s = re.sub(r"\\ln", "ln", s)
     s = re.sub(r"\\max", "max", s)
-
-    # Piecewise cases block
-    if r"\begin{cases}" in s:
-        inner = re.search(r"\\begin\{cases\}(.*?)\\end\{cases\}", s, re.S)
-        if inner:
-            rows = re.split(r"\\\\(?:\[\d+pt\])?", inner.group(1).strip())
-            html_rows = []
-            for row in rows:
-                parts = [p.strip() for p in row.split("&")]
-                lhs = render_math_html(parts[0]) if parts else ""
-                rhs = render_math_html(parts[1]) if len(parts) > 1 else ""
-                html_rows.append(f"<tr><td>{lhs}</td><td class='case-cond'>{rhs}</td></tr>")
-            table = "<table class='math-cases'>" + "".join(html_rows) + "</table>"
-            prefix = s[: inner.start()].strip()
-            return f"{render_math_html(prefix)} <span class='math-brace'>{{</span>{table}"
 
     # Balanced-brace \frac / \dfrac replacement
     def replace_fracs(text: str) -> str:
@@ -294,18 +301,25 @@ def parse_markdown(md_text: str) -> tuple[str, list[dict]]:
             )
             continue
 
-        # Lists (unordered & ordered, supporting 1 level of nested sub-bullets)
+        # Lists (unordered & ordered, supporting loose blank lines & 1 level of nested sub-bullets)
         if re.match(r"^(\s*)([-*]|\d+\.)\s+", line):
             is_ol = bool(re.match(r"^\s*\d+\.\s+", line))
             tag = "ol" if is_ol else "ul"
+            top_pat = r"^\d+\.\s+(.+)$" if is_ol else r"^[-*]\s+(.+)$"
             items_html: list[str] = []
-            while i < n and (
-                re.match(r"^(\s*)([-*]|\d+\.)\s+", lines[i])
-                or (lines[i].startswith("   ") and lines[i].strip() and not lines[i].strip().startswith("```"))
-            ):
+            while i < n:
                 cur = lines[i]
+                if not cur.strip():
+                    # Keep loose list items of the same kind inside one <ol>/<ul>
+                    j = i + 1
+                    while j < n and not lines[j].strip():
+                        j += 1
+                    if j < n and (re.match(top_pat, lines[j]) or re.match(r"^  +([-*])\s+(.+)$", lines[j])):
+                        i = j
+                        continue
+                    break
                 m_sub = re.match(r"^  +([-*])\s+(.+)$", cur)
-                m_top = re.match(r"^([-*]|\d+\.)\s+(.+)$", cur)
+                m_top = re.match(top_pat, cur)
                 if m_sub and items_html:
                     sub_text = render_inline(m_sub.group(2).strip())
                     if "</ul></li>" in items_html[-1]:
@@ -314,30 +328,39 @@ def parse_markdown(md_text: str) -> tuple[str, list[dict]]:
                         items_html[-1] = items_html[-1].replace("</li>", f"<ul><li>{sub_text}</li></ul></li>")
                     i += 1
                 elif m_top:
-                    content = m_top.group(2).strip()
+                    parts: list[str] = []
+                    text_buf: list[str] = [m_top.group(1).strip()]
+
+                    def flush_text() -> None:
+                        if text_buf:
+                            parts.append(render_inline(" ".join(text_buf)))
+                            text_buf.clear()
+
                     i += 1
-                    # Attach indented display math or continuation lines
-                    extra = ""
+                    # Attach indented display math, code blocks, or continuation lines in source order
                     while i < n and lines[i].startswith("  ") and not re.match(r"^  +([-*]|\d+\.)\s+", lines[i]):
                         sub_s = lines[i].strip()
                         if sub_s.startswith("$$") and sub_s.endswith("$$"):
-                            extra += f'<div class="math-block">{render_math_html(sub_s[2:-2])}</div>'
+                            flush_text()
+                            parts.append(f'<div class="math-block">{render_math_html(sub_s[2:-2])}</div>')
                         elif sub_s.startswith("```"):
+                            flush_text()
                             lang = sub_s[3:].strip() or "text"
                             code_lines = []
                             i += 1
                             while i < n and not lines[i].strip().startswith("```"):
                                 code_lines.append(lines[i].lstrip())
                                 i += 1
-                            extra += (
+                            parts.append(
                                 f'<div class="code-block"><div class="code-head"><span class="code-lang">{html.escape(lang.upper())}</span>'
                                 f'<button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button></div>'
                                 f'<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre></div>'
                             )
                         elif sub_s:
-                            content += " " + sub_s
+                            text_buf.append(sub_s)
                         i += 1
-                    items_html.append(f"<li>{render_inline(content)}{extra}</li>")
+                    flush_text()
+                    items_html.append(f"<li>{''.join(parts)}</li>")
                 else:
                     break
             out.append(f"<{tag}>{''.join(items_html)}</{tag}>")
