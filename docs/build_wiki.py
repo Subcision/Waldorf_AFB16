@@ -136,8 +136,8 @@ def render_inline(text: str) -> str:
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
     text = text.replace(" -&gt; ", " &rarr; ")
 
-    for idx, frag in enumerate(placeholders):
-        text = text.replace(f"\x00PH{idx}\x00", frag)
+    for idx in range(len(placeholders) - 1, -1, -1):
+        text = text.replace(f"\x00PH{idx}\x00", placeholders[idx])
     return text
 
 
@@ -147,7 +147,7 @@ def split_table_row(line: str) -> list[str]:
         stripped = stripped[1:]
     if stripped.endswith("|"):
         stripped = stripped[:-1]
-    return [cell.strip() for cell in re.split(r"(?<!\\)\|", stripped)]
+    return [cell.strip().replace(r"\|", "|") for cell in re.split(r"(?<!\\)\|", stripped)]
 
 
 def parse_markdown(md_text: str) -> tuple[str, list[dict]]:
