@@ -20,6 +20,13 @@ SRC_MD = ROOT / "AFB16_Compendium.md"
 OUT_HTML = ROOT / "AFB16_Compendium_Wiki.html"
 
 
+def plain_title(text: str) -> str:
+    s = re.sub(r"`([^`]*)`", r"\1", text)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\1", s)
+    return s
+
+
 def slugify(text: str) -> str:
     s = re.sub(r"`([^`]*)`", r"\1", text)
     s = re.sub(r"<[^>]+>", "", s)
@@ -244,14 +251,15 @@ def parse_markdown(md_text: str) -> tuple[str, list[dict]]:
                 continue  # Rendered in hero banner
             if level == 2:
                 close_section()
-                out.append(f'<section class="wiki-section" id="{slug}" data-title="{html.escape(raw_title, quote=True)}">')
+                toc_title = plain_title(raw_title)
+                out.append(f'<section class="wiki-section" id="{slug}" data-title="{html.escape(toc_title, quote=True)}">')
                 in_section = True
-                toc.append({"level": 2, "id": slug, "title": re.sub(r"`([^`]*)`", r"\1", raw_title), "children": []})
+                toc.append({"level": 2, "id": slug, "title": toc_title, "children": []})
                 anchor = f'<a class="h-anchor" href="#{slug}" aria-label="Link to section">#</a>'
                 out.append(f'<h2>{title_html}{anchor}</h2>')
             else:
                 if level == 3 and toc:
-                    toc[-1]["children"].append({"id": slug, "title": re.sub(r"`([^`]*)`", r"\1", raw_title)})
+                    toc[-1]["children"].append({"id": slug, "title": plain_title(raw_title)})
                 anchor = f'<a class="h-anchor" href="#{slug}" aria-label="Link to section">#</a>'
                 out.append(f'<h{level} id="{slug}">{title_html}{anchor}</h{level}>')
             i += 1
